@@ -1,0 +1,90 @@
+original file
+-----------------------------------
+const el = <><div>hi</div></>;
+
+-----------------------------------
+
+Grammar: TypeScriptReact.tmLanguage
+-----------------------------------
+>const el = <><div>hi</div></>;
+ ^^^^^
+ source.tsx meta.var.expr.tsx storage.type.tsx
+      ^
+      source.tsx meta.var.expr.tsx
+       ^^
+       source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+         ^
+         source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+          ^
+          source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+           ^
+           source.tsx meta.var.expr.tsx
+            ^
+            source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx
+             ^
+             source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx
+              ^
+              source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx
+               ^^^
+               source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx entity.name.tag.tsx
+                  ^
+                  source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx
+                   ^^
+                   source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx
+                     ^^
+                     source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx
+                       ^^^
+                       source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx entity.name.tag.tsx
+                          ^
+                          source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx
+                           ^^
+                           source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx
+                             ^
+                             source.tsx meta.var.expr.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx
+                              ^
+                              source.tsx punctuation.terminator.statement.tsx
+>
+ ^
+ source.tsx
+
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>const el = <><div>hi</div></>;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+         ^
+         source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+          ^
+          source.ts meta.var.expr.ts keyword.operator.assignment.ts
+           ^
+           source.ts meta.var.expr.ts cast.expr.ts
+            ^
+            source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+             ^
+             source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+              ^
+              source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+               ^^^
+               source.ts meta.var.expr.ts cast.expr.ts entity.name.type.ts
+                  ^
+                  source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                   ^^
+                   source.ts meta.var.expr.ts variable.other.readwrite.ts
+                     ^
+                     source.ts meta.var.expr.ts keyword.operator.relational.ts
+                      ^
+                      source.ts meta.var.expr.ts string.regexp.ts punctuation.definition.string.begin.ts
+                       ^^^^^
+                       source.ts meta.var.expr.ts string.regexp.ts
+                            ^
+                            source.ts meta.var.expr.ts string.regexp.ts punctuation.definition.string.end.ts
+                             ^
+                             source.ts meta.var.expr.ts keyword.operator.relational.ts
+                              ^
+                              source.ts punctuation.terminator.statement.ts
+>

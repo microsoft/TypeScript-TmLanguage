@@ -1,0 +1,130 @@
+original file
+-----------------------------------
+/**
+ * @template Value
+ * @template [Output=Value]
+ * @template [Items=string[]]
+ * @template [Delim="]"]
+ */
+/** @template [Unclosed=string */
+const xs = [];
+class A<Value, Output = Value> {}
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @template Value
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+             ^
+             source.ts comment.block.documentation.ts
+              ^^^^^
+              source.ts comment.block.documentation.ts variable.other.jsdoc
+> * @template [Output=Value]
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+             ^^^^^^^^^^^^^^^^
+             source.ts comment.block.documentation.ts
+> * @template [Items=string[]]
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+             ^^^^^^^^^^^^^^^^^^
+             source.ts comment.block.documentation.ts
+> * @template [Delim="]"]
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+             ^^^^^^^^^^^^^
+             source.ts comment.block.documentation.ts
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @template [Unclosed=string */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+              ^^^^^^^^^^^^^^^^^^
+              source.ts comment.block.documentation.ts
+                                ^^
+                                source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>const xs = [];
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+         ^
+         source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+          ^
+          source.ts meta.var.expr.ts keyword.operator.assignment.ts
+           ^
+           source.ts meta.var.expr.ts meta.array.literal.ts
+            ^
+            source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+             ^
+             source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+              ^
+              source.ts punctuation.terminator.statement.ts
+>class A<Value, Output = Value> {}
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^
+       source.ts meta.class.ts entity.name.type.class.ts
+        ^
+        source.ts meta.class.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+         ^^^^^
+         source.ts meta.class.ts meta.type.parameters.ts entity.name.type.ts
+              ^
+              source.ts meta.class.ts meta.type.parameters.ts punctuation.separator.comma.ts
+               ^
+               source.ts meta.class.ts meta.type.parameters.ts
+                ^^^^^^
+                source.ts meta.class.ts meta.type.parameters.ts entity.name.type.ts
+                      ^
+                      source.ts meta.class.ts meta.type.parameters.ts
+                       ^
+                       source.ts meta.class.ts meta.type.parameters.ts keyword.operator.assignment.ts
+                        ^
+                        source.ts meta.class.ts meta.type.parameters.ts
+                         ^^^^^
+                         source.ts meta.class.ts meta.type.parameters.ts entity.name.type.ts
+                              ^
+                              source.ts meta.class.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                               ^
+                               source.ts meta.class.ts
+                                ^
+                                source.ts meta.class.ts punctuation.definition.block.ts
+                                 ^
+                                 source.ts meta.class.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts

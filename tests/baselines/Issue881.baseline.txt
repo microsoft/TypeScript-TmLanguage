@@ -1,0 +1,126 @@
+original file
+-----------------------------------
+class Base {
+    foo() {}
+    bar() {}
+}
+class Derived extends Base {
+    override foo() {}
+    public override bar() {}
+}
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>class Base {
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+           ^
+           source.ts meta.class.ts
+            ^
+            source.ts meta.class.ts punctuation.definition.block.ts
+>    foo() {}
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts
+     ^^^
+     source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+        ^
+        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+         ^
+         source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+          ^
+          source.ts meta.class.ts meta.method.declaration.ts
+           ^
+           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+            ^
+            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>    bar() {}
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts
+     ^^^
+     source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+        ^
+        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+         ^
+         source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+          ^
+          source.ts meta.class.ts meta.method.declaration.ts
+           ^
+           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+            ^
+            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>}
+ ^
+ source.ts meta.class.ts punctuation.definition.block.ts
+>class Derived extends Base {
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+              ^
+              source.ts meta.class.ts
+               ^^^^^^^
+               source.ts meta.class.ts storage.modifier.ts
+                      ^
+                      source.ts meta.class.ts
+                       ^^^^
+                       source.ts meta.class.ts entity.other.inherited-class.ts
+                           ^
+                           source.ts meta.class.ts
+                            ^
+                            source.ts meta.class.ts punctuation.definition.block.ts
+>    override foo() {}
+ ^^^^
+ source.ts meta.class.ts
+     ^^^^^^^^
+     source.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts
+             ^
+             source.ts meta.class.ts meta.method.declaration.ts
+              ^^^
+              source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                 ^
+                 source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                  ^
+                  source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                   ^
+                   source.ts meta.class.ts meta.method.declaration.ts
+                    ^
+                    source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                     ^
+                     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>    public override bar() {}
+ ^^^^
+ source.ts meta.class.ts
+     ^^^^^^
+     source.ts meta.class.ts storage.modifier.ts
+           ^
+           source.ts meta.class.ts
+            ^^^^^^^^
+            source.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts
+                    ^
+                    source.ts meta.class.ts meta.method.declaration.ts
+                     ^^^
+                     source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                        ^
+                        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>}
+ ^
+ source.ts meta.class.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts

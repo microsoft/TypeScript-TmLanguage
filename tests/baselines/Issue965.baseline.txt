@@ -1,0 +1,198 @@
+original file
+-----------------------------------
+/**
+ * @default { "a": 1 }
+ * @default { open: "---", close: "---" }
+ * @default { a: 1 } @type {Foo}
+ * @default { a: 1 @type {Bar}
+ * @default { label: "[" }
+ * @returns {number} value
+ */
+/**
+ * @default { unclosed
+ * @param {string} x
+ */
+const opts = {};
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @default { "a": 1 }
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^^^^^
+              source.ts comment.block.documentation.ts
+> * @default { open: "---", close: "---" }
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              source.ts comment.block.documentation.ts
+> * @default { a: 1 } @type {Foo}
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^^^
+              source.ts comment.block.documentation.ts
+                      ^
+                      source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+                       ^^^^
+                       source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                           ^
+                           source.ts comment.block.documentation.ts
+                            ^
+                            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                             ^^^
+                             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                                ^
+                                source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+> * @default { a: 1 @type {Bar}
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^
+              source.ts comment.block.documentation.ts
+                    ^
+                    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+                     ^^^^
+                     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                           ^^^
+                           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                              ^
+                              source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+> * @default { label: "[" }
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^^^^^^^^^
+              source.ts comment.block.documentation.ts
+> * @returns {number} value
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+              ^^^^^^
+              source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                    ^
+                    source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                     ^
+                     source.ts comment.block.documentation.ts
+                      ^^^^^
+                      source.ts comment.block.documentation.ts
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @default { unclosed
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts variable.other.jsdoc
+              ^^^^^^^^^^
+              source.ts comment.block.documentation.ts
+> * @param {string} x
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+          ^
+          source.ts comment.block.documentation.ts
+           ^
+           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+            ^^^^^^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^
+                    source.ts comment.block.documentation.ts variable.other.jsdoc
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>const opts = {};
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+           ^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+            ^
+            source.ts meta.var.expr.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.var.expr.ts
+              ^
+              source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts
+               ^
+               source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts
+                ^
+                source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts

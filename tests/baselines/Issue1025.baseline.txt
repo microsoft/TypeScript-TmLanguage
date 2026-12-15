@@ -1,0 +1,306 @@
+original file
+-----------------------------------
+for (let x of[1]) {}
+for (const k in{ a: 1 }) {}
+for (let x of(y)) {}
+for (const k in(obj)) {}
+for (const x of of(1, 2)) {}
+for (; void of(); ) {}
+const of=1;
+let of!: number;
+let of/*comment*/ = 1;
+class C {
+    items$ = of(1, 2);
+}
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>for (let x of[1]) {}
+ ^^^
+ source.ts keyword.control.loop.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^^
+      source.ts meta.var.expr.ts storage.type.ts
+         ^
+         source.ts meta.var.expr.ts
+          ^
+          source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
+           ^^^^^^^^^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                    ^^
+                    source.ts
+>for (const k in{ a: 1 }) {}
+ ^^^
+ source.ts meta.function-call.ts entity.name.function.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^^^^
+      source.ts variable.other.readwrite.ts
+           ^
+           source.ts
+            ^
+            source.ts variable.other.readwrite.ts
+             ^
+             source.ts
+              ^^
+              source.ts keyword.operator.expression.in.ts
+                ^
+                source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                 ^
+                 source.ts meta.objectliteral.ts
+                  ^
+                  source.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts
+                   ^
+                   source.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts
+                    ^
+                    source.ts meta.objectliteral.ts meta.object.member.ts
+                     ^
+                     source.ts meta.objectliteral.ts meta.object.member.ts constant.numeric.decimal.ts
+                      ^
+                      source.ts meta.objectliteral.ts meta.object.member.ts
+                       ^
+                       source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                        ^
+                        source.ts meta.brace.round.ts
+                         ^
+                         source.ts
+                          ^
+                          source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                           ^
+                           source.ts meta.objectliteral.ts punctuation.definition.block.ts
+>for (let x of(y)) {}
+ ^^^
+ source.ts meta.function-call.ts entity.name.function.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^^
+      source.ts variable.other.readwrite.ts
+         ^
+         source.ts
+          ^
+          source.ts variable.other.readwrite.ts
+           ^
+           source.ts
+            ^^
+            source.ts meta.function-call.ts entity.name.function.ts
+              ^
+              source.ts meta.brace.round.ts
+               ^
+               source.ts variable.other.readwrite.ts
+                ^
+                source.ts meta.brace.round.ts
+                 ^
+                 source.ts meta.brace.round.ts
+                  ^
+                  source.ts
+                   ^
+                   source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                    ^
+                    source.ts meta.objectliteral.ts punctuation.definition.block.ts
+>for (const k in(obj)) {}
+ ^^^
+ source.ts meta.function-call.ts entity.name.function.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^^^^
+      source.ts variable.other.readwrite.ts
+           ^
+           source.ts
+            ^
+            source.ts variable.other.readwrite.ts
+             ^
+             source.ts
+              ^^
+              source.ts meta.function-call.ts entity.name.function.ts
+                ^
+                source.ts meta.brace.round.ts
+                 ^^^
+                 source.ts variable.other.readwrite.ts
+                    ^
+                    source.ts meta.brace.round.ts
+                     ^
+                     source.ts meta.brace.round.ts
+                      ^
+                      source.ts
+                       ^
+                       source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                        ^
+                        source.ts meta.objectliteral.ts punctuation.definition.block.ts
+>for (const x of of(1, 2)) {}
+ ^^^
+ source.ts meta.function-call.ts entity.name.function.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^^^^
+      source.ts variable.other.readwrite.ts
+           ^
+           source.ts
+            ^
+            source.ts variable.other.readwrite.ts
+             ^
+             source.ts
+              ^^
+              source.ts keyword.operator.expression.of.ts
+                ^
+                source.ts
+                 ^^
+                 source.ts meta.function-call.ts entity.name.function.ts
+                   ^
+                   source.ts meta.brace.round.ts
+                    ^
+                    source.ts constant.numeric.decimal.ts
+                     ^
+                     source.ts punctuation.separator.comma.ts
+                      ^
+                      source.ts
+                       ^
+                       source.ts constant.numeric.decimal.ts
+                        ^
+                        source.ts meta.brace.round.ts
+                         ^
+                         source.ts meta.brace.round.ts
+                          ^
+                          source.ts
+                           ^
+                           source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                            ^
+                            source.ts meta.objectliteral.ts punctuation.definition.block.ts
+>for (; void of(); ) {}
+ ^^^
+ source.ts meta.function-call.ts entity.name.function.ts
+    ^
+    source.ts
+     ^
+     source.ts meta.brace.round.ts
+      ^^
+      source.ts
+        ^^^^
+        source.ts keyword.operator.expression.void.ts
+            ^
+            source.ts
+             ^^
+             source.ts meta.function-call.ts entity.name.function.ts
+               ^
+               source.ts meta.brace.round.ts
+                ^
+                source.ts meta.brace.round.ts
+                 ^^
+                 source.ts
+                   ^
+                   source.ts meta.brace.round.ts
+                    ^
+                    source.ts
+                     ^
+                     source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                      ^
+                      source.ts meta.objectliteral.ts punctuation.definition.block.ts
+>const of=1;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts constant.numeric.decimal.ts
+           ^
+           source.ts punctuation.terminator.statement.ts
+>let of!: number;
+ ^^^
+ source.ts meta.var.expr.ts storage.type.ts
+    ^
+    source.ts meta.var.expr.ts
+     ^^
+     source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts keyword.operator.definiteassignment.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts keyword.operator.type.annotation.ts
+         ^
+         source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts
+          ^^^^^^
+          source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts support.type.primitive.ts
+                ^
+                source.ts punctuation.terminator.statement.ts
+>let of/*comment*/ = 1;
+ ^^^
+ source.ts meta.var.expr.ts storage.type.ts
+    ^
+    source.ts meta.var.expr.ts
+     ^^
+     source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
+       ^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts comment.block.ts punctuation.definition.comment.ts
+         ^^^^^^^
+         source.ts meta.var.expr.ts meta.var-single-variable.expr.ts comment.block.ts
+                ^^
+                source.ts meta.var.expr.ts meta.var-single-variable.expr.ts comment.block.ts punctuation.definition.comment.ts
+                  ^
+                  source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                   ^
+                   source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                    ^
+                    source.ts meta.var.expr.ts
+                     ^
+                     source.ts meta.var.expr.ts constant.numeric.decimal.ts
+                      ^
+                      source.ts punctuation.terminator.statement.ts
+>class C {
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^
+       source.ts meta.class.ts entity.name.type.class.ts
+        ^
+        source.ts meta.class.ts
+         ^
+         source.ts meta.class.ts punctuation.definition.block.ts
+>    items$ = of(1, 2);
+ ^^^^
+ source.ts meta.class.ts meta.field.declaration.ts
+     ^^^^^^
+     source.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+           ^
+           source.ts meta.class.ts meta.field.declaration.ts
+            ^
+            source.ts meta.class.ts meta.field.declaration.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.class.ts meta.field.declaration.ts
+              ^^
+              source.ts meta.class.ts meta.field.declaration.ts meta.function-call.ts entity.name.function.ts
+                ^
+                source.ts meta.class.ts meta.field.declaration.ts meta.brace.round.ts
+                 ^
+                 source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts
+                  ^
+                  source.ts meta.class.ts meta.field.declaration.ts punctuation.separator.comma.ts
+                   ^
+                   source.ts meta.class.ts meta.field.declaration.ts
+                    ^
+                    source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts
+                     ^
+                     source.ts meta.class.ts meta.field.declaration.ts meta.brace.round.ts
+                      ^
+                      source.ts meta.class.ts punctuation.terminator.statement.ts
+>}
+ ^
+ source.ts meta.class.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts

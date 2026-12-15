@@ -1,0 +1,40 @@
+original file
+-----------------------------------
+const x = /[a\-b]/g;
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>const x = /[a\-b]/g;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts string.regexp.ts
+           ^
+           source.ts meta.var.expr.ts string.regexp.ts punctuation.definition.string.begin.ts
+            ^
+            source.ts meta.var.expr.ts string.regexp.ts constant.other.character-class.set.regexp punctuation.definition.character-class.regexp
+             ^
+             source.ts meta.var.expr.ts string.regexp.ts constant.other.character-class.set.regexp
+              ^^^
+              source.ts meta.var.expr.ts string.regexp.ts constant.other.character-class.set.regexp constant.other.character-class.range.regexp
+                 ^
+                 source.ts meta.var.expr.ts string.regexp.ts constant.other.character-class.set.regexp punctuation.definition.character-class.regexp
+                  ^
+                  source.ts meta.var.expr.ts string.regexp.ts punctuation.definition.string.end.ts
+                   ^
+                   source.ts meta.var.expr.ts string.regexp.ts keyword.other.ts
+                    ^
+                    source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts

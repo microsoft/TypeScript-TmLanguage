@@ -1,0 +1,208 @@
+original file
+-----------------------------------
+export interface TreeDataProvider<T> {
+    /**
+     * @return {@link TreeItem} representation of the element
+     */
+    getTreeItem(element: T): T;
+}
+/** @type {@link https://x*/
+const afterLink = true;
+/** {@link https://x**/
+const afterStarStar = true;
+/** {@link https://example.com/*} trailing text */
+/** {@inheritDoc} */
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>export interface TreeDataProvider<T> {
+ ^^^^^^
+ source.ts meta.interface.ts keyword.control.export.ts
+       ^
+       source.ts meta.interface.ts
+        ^^^^^^^^^
+        source.ts meta.interface.ts storage.type.interface.ts
+                 ^
+                 source.ts meta.interface.ts
+                  ^^^^^^^^^^^^^^^^
+                  source.ts meta.interface.ts entity.name.type.interface.ts
+                                  ^
+                                  source.ts meta.interface.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                                   ^
+                                   source.ts meta.interface.ts meta.type.parameters.ts entity.name.type.ts
+                                    ^
+                                    source.ts meta.interface.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                     ^
+                                     source.ts meta.interface.ts
+                                      ^
+                                      source.ts meta.interface.ts punctuation.definition.block.ts
+>    /**
+ ^^^^
+ source.ts meta.interface.ts
+     ^^^
+     source.ts meta.interface.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>     * @return {@link TreeItem} representation of the element
+ ^^^^^^^
+ source.ts meta.interface.ts comment.block.documentation.ts
+        ^
+        source.ts meta.interface.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+         ^^^^^^
+         source.ts meta.interface.ts comment.block.documentation.ts storage.type.class.jsdoc
+               ^
+               source.ts meta.interface.ts comment.block.documentation.ts
+                ^
+                source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                 ^^^^^^^^^^^^^^
+                 source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                               ^
+                               source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                                ^
+                                source.ts meta.interface.ts comment.block.documentation.ts
+                                 ^^^^^^^^^^^^^^
+                                 source.ts meta.interface.ts comment.block.documentation.ts
+                                               ^^^^^^^^^^^^^^^^
+                                               source.ts meta.interface.ts comment.block.documentation.ts
+>     */
+ ^^^^^
+ source.ts meta.interface.ts comment.block.documentation.ts
+      ^^
+      source.ts meta.interface.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>    getTreeItem(element: T): T;
+ ^^^^
+ source.ts meta.interface.ts meta.method.declaration.ts
+     ^^^^^^^^^^^
+     source.ts meta.interface.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                ^
+                source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                 ^^^^^^^
+                 source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts
+                        ^
+                        source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts
+                         ^
+                         source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts
+                          ^
+                          source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts
+                           ^
+                           source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                            ^
+                            source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts keyword.operator.type.annotation.ts
+                             ^
+                             source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts
+                              ^
+                              source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts entity.name.type.ts
+                               ^
+                               source.ts meta.interface.ts punctuation.terminator.statement.ts
+>}
+ ^
+ source.ts meta.interface.ts punctuation.definition.block.ts
+>/** @type {@link https://x*/
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+          ^
+          source.ts comment.block.documentation.ts
+           ^
+           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+            ^^^^^^^^^^^^^^^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                           ^^
+                           source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>const afterLink = true;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                ^
+                source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                 ^
+                 source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                  ^
+                  source.ts meta.var.expr.ts
+                   ^^^^
+                   source.ts meta.var.expr.ts constant.language.boolean.true.ts
+                       ^
+                       source.ts punctuation.terminator.statement.ts
+>/** {@link https://x**/
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+      ^
+      source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc punctuation.definition.inline.tag.jsdoc
+       ^^^^
+       source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+            ^^^^^^^^^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.link.underline.jsdoc
+                     ^
+                     source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                      ^^
+                      source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>const afterStarStar = true;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                    ^
+                    source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                     ^
+                     source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                      ^
+                      source.ts meta.var.expr.ts
+                       ^^^^
+                       source.ts meta.var.expr.ts constant.language.boolean.true.ts
+                           ^
+                           source.ts punctuation.terminator.statement.ts
+>/** {@link https://example.com/*} trailing text */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+      ^
+      source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc punctuation.definition.inline.tag.jsdoc
+       ^^^^
+       source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+            ^^^^^^^^^^^^^^^^^^^^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.link.underline.jsdoc
+                                ^
+                                source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                                 ^
+                                 source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                                  ^^^^^^^^^^^^^^^
+                                  source.ts comment.block.documentation.ts
+                                                 ^^
+                                                 source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** {@inheritDoc} */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^^
+    source.ts comment.block.documentation.ts
+      ^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+       ^^^^^^^^^^
+       source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                 ^^
+                 source.ts comment.block.documentation.ts
+                   ^^
+                   source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>
+ ^
+ source.ts
