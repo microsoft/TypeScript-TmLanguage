@@ -3238,6 +3238,21 @@ repository:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
         '3': { name: constant.language.symbol-type.jsdoc }
+    # @see [text](url) markdown link
+    - match: |-
+        (?x)
+        ((@)see)
+        \s+
+        (\[)((?:[^\]*\n]|\*(?!/))+)(\])(\()((?:[^)\s*(\\\n]|\\(?!\*/)[^\s\n]|\*(?!/)|\((?:[^)\s*\\\n]|\\(?!\*/)[^\s\n]|\*(?!/))*\))+)(\))
+      captures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+        '3': { name: punctuation.definition.bracket.square.begin.jsdoc }
+        '4': { name: constant.other.description.jsdoc }
+        '5': { name: punctuation.definition.bracket.square.end.jsdoc }
+        '6': { name: punctuation.definition.bracket.round.begin.jsdoc }
+        '7': { name: variable.other.link.underline.jsdoc }
+        '8': { name: punctuation.definition.bracket.round.end.jsdoc }
     # @see namepathOrURL
     - match: |-
         (?x)

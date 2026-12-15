@@ -10006,6 +10006,56 @@
             <string>(?x)
 ((@)see)
 \s+
+(\[)((?:[^\]*\n]|\*(?!/))+)(\])(\()((?:[^)\s*(\\\n]|\\(?!\*/)[^\s\n]|\*(?!/)|\((?:[^)\s*\\\n]|\\(?!\*/)[^\s\n]|\*(?!/))*\))+)(\))</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>storage.type.class.jsdoc</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.block.tag.jsdoc</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.bracket.square.begin.jsdoc</string>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>constant.other.description.jsdoc</string>
+              </dict>
+              <key>5</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.bracket.square.end.jsdoc</string>
+              </dict>
+              <key>6</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.bracket.round.begin.jsdoc</string>
+              </dict>
+              <key>7</key>
+              <dict>
+                <key>name</key>
+                <string>variable.other.link.underline.jsdoc</string>
+              </dict>
+              <key>8</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.bracket.round.end.jsdoc</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?x)
+((@)see)
+\s+
 (?:
   # URL
   (
