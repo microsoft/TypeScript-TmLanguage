@@ -10180,6 +10180,51 @@
             <string>(?x)
 ((@)(?:template|typeParam))
 \s+
+(\[)[ \t]*+([A-Za-z_$][\w$]*)[ \t]*+(=)[ \t]*+((?&gt;(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?&gt;(?:[^\[\]*\n]|\*(?!/))*)\])+)(?&gt;(?:[ \t]++(?&gt;(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?&gt;(?:[^\[\]*\n]|\*(?!/))*)\])+))*))[ \t]*+(\])</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>storage.type.class.jsdoc</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.block.tag.jsdoc</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.optional-value.begin.bracket.square.jsdoc</string>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>variable.other.jsdoc</string>
+              </dict>
+              <key>5</key>
+              <dict>
+                <key>name</key>
+                <string>keyword.operator.assignment.jsdoc</string>
+              </dict>
+              <key>6</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.type.instance.jsdoc</string>
+              </dict>
+              <key>7</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.optional-value.end.bracket.square.jsdoc</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?x)
+((@)(?:template|typeParam))
+\s+
 # One or more valid identifiers
 (
   [A-Za-z_$]         # First character: non-numeric word character

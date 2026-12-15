@@ -3292,6 +3292,20 @@ repository:
       end: (?=\*/)|(?=;)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)|(?<=["'])(?![ \t]*(?:with|assert|from)\b)|(?<=\})(?![ \t]*from\b|[ \t]*$)|(?=^[ \t]*+(?:\*(?!/)[ \t]*+)?+(?!from\b|["']|\{|\*(?!/)|(?:with|assert)\s*\{|defer\s*\*|source\s+(?!from\b){{identifier}}\s+from\b|{{identifier}}\s+from\b))
       patterns:
       - include: '#jsdoc-import-declaration'
+    # @template / @typeParam [Name=Default]
+    - match: |-
+        (?x)
+        ((@)(?:template|typeParam))
+        \s+
+        (\[)[ \t]*+([A-Za-z_$][\w$]*)[ \t]*+(=)[ \t]*+((?>(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?>(?:[^\[\]*\n]|\*(?!/))*)\])+)(?>(?:[ \t]++(?>(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?>(?:[^\[\]*\n]|\*(?!/))*)\])+))*))[ \t]*+(\])
+      captures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+        '3': { name: punctuation.definition.optional-value.begin.bracket.square.jsdoc }
+        '4': { name: variable.other.jsdoc }
+        '5': { name: keyword.operator.assignment.jsdoc }
+        '6': { name: entity.name.type.instance.jsdoc }
+        '7': { name: punctuation.definition.optional-value.end.bracket.square.jsdoc }
     # @template / @typeParam Foo,Bar
     - match: |-
         (?x)
