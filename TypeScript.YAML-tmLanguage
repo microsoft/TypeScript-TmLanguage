@@ -1180,7 +1180,7 @@ repository:
   #type alias
   type-alias-declaration:
     name: meta.type.declaration.ts
-    begin: '{{startOfDeclaration}}\b(type)\b\s+({{identifier}})\s*'
+    begin: '{{startOfDeclaration}}\b(type)\b\s+(?!(?:in|instanceof){{endOfIdentifier}})({{identifier}})\s*'
     beginCaptures:
       '1': { name: keyword.control.export.ts }
       '2': { name: storage.modifier.ts }
