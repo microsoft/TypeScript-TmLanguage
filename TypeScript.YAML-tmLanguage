@@ -276,7 +276,7 @@ repository:
     # let/var
     - name: meta.var.expr.ts
       begin: (?={{varExprStart}})
-      end: (?!{{varExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindLet}}|{{lookBehindVar}})(?=\s*$)))
+      end: (?!{{varExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindLet}}|{{lookBehindVar}})(?=\s*$)))
       patterns:
       - begin: '{{varExprStart}}\s*'
         beginCaptures:
@@ -291,7 +291,7 @@ repository:
       - begin: (,)\s*(?=$|\/\/)
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -306,7 +306,7 @@ repository:
         '1': { name: keyword.control.export.ts }
         '2': { name: storage.modifier.ts }
         '3': { name: storage.type.ts }
-      end: (?!{{constExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindConst}})(?=\s*$)))
+      end: (?!{{constExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindConst}})(?=\s*$)))
       patterns:
       - begin: '{{constExprStart}}\s*'
         beginCaptures:
@@ -321,7 +321,7 @@ repository:
       - begin: (,)\s*(?=$|\/\/)
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -336,7 +336,7 @@ repository:
         '1': { name: keyword.control.export.ts }
         '2': { name: storage.modifier.ts }
         '3': { name: storage.type.ts }
-      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindUsing}}|{{lookBehindAwaitUsing}})(?=\s*$)))
+      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindUsing}}|{{lookBehindAwaitUsing}})(?=\s*$)))
       patterns:
       - begin: '{{usingExprStart}}\s*'
         beginCaptures:
@@ -350,7 +350,7 @@ repository:
       - begin: (,)\s*((?!\S)|(?=\/\/))
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -366,7 +366,7 @@ repository:
       beginCaptures:
         '1': { name: meta.definition.variable.ts entity.name.function.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
@@ -374,7 +374,7 @@ repository:
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
@@ -382,7 +382,7 @@ repository:
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.readwrite.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
 
@@ -393,14 +393,14 @@ repository:
         (?x)({{identifier}})(?={{functionLikeAssignmentOrType}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts entity.name.function.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
       begin: ({{identifier}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
 
@@ -414,14 +414,14 @@ repository:
     patterns:
     - name: meta.object-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\{)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#object-binding-pattern'
       - include: '#type-annotation'
       - include: '#comment'
     - name: meta.array-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\[)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#array-binding-pattern'
       - include: '#type-annotation'
@@ -431,14 +431,14 @@ repository:
     patterns:
     - name: meta.object-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\{)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#object-binding-pattern-const'
       - include: '#type-annotation'
       - include: '#comment'
     - name: meta.array-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\[)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#array-binding-pattern-const'
       - include: '#type-annotation'
@@ -1514,7 +1514,17 @@ repository:
       endCaptures:
         '0': { name: meta.brace.round.ts }
       patterns:
+      - begin: ;
+        beginCaptures:
+          '0': { name: punctuation.terminator.statement.ts }
+        end: (?=\))
+        patterns:
+        - include: '#expression'
+        - include: '#punctuation-semicolon'
       - include: '#var-expr'
+      - match: '(?:(?<=[_$[:alnum:]\]}]\s)(?<!(?<![._$[:alnum:]])of\s)(?<!(?<![._$[:alnum:]])in\s)(?<!(?<![._$[:alnum:]])await\s)(?<!(?<![._$[:alnum:]])yield\s)(?<!(?<![._$[:alnum:]])typeof\s)(?<!(?<![._$[:alnum:]])void\s)(?<!(?<![._$[:alnum:]])delete\s)(?<!(?<![._$[:alnum:]])new\s)(?<!(?<![._$[:alnum:]])return\s)(?<!(?<![._$[:alnum:]])throw\s)(?<!(?<![._$[:alnum:]])case\s)(?<!(?<![._$[:alnum:]])instanceof\s)|(?<=[_$[:alnum:]\]}])(?<!(?<![._$[:alnum:]])of)(?<!(?<![._$[:alnum:]])in)(?<!(?<![._$[:alnum:]])await)(?<!(?<![._$[:alnum:]])yield)(?<!(?<![._$[:alnum:]])typeof)(?<!(?<![._$[:alnum:]])void)(?<!(?<![._$[:alnum:]])delete)(?<!(?<![._$[:alnum:]])new)(?<!(?<![._$[:alnum:]])return)(?<!(?<![._$[:alnum:]])throw)(?<!(?<![._$[:alnum:]])case)(?<!(?<![._$[:alnum:]])instanceof)\s+)(of){{endOfIdentifier}}(?=\s*\()'
+        captures:
+          '1': { name: keyword.operator.expression.of.ts }
       - include: '#expression'
       - include: '#punctuation-semicolon'
 
@@ -1907,7 +1917,7 @@ repository:
     - name: keyword.operator.expression.delete.ts
       match: '{{startOfIdentifier}}delete{{endOfIdentifier}}'
     - name: keyword.operator.expression.in.ts
-      match: '{{startOfIdentifier}}in{{endOfIdentifier}}(?!\()'
+      match: '{{startOfIdentifier}}in{{endOfIdentifier}}'
     - name: keyword.operator.expression.of.ts
       match: '{{startOfIdentifier}}of{{endOfIdentifier}}(?!\()'
     - name: keyword.operator.expression.instanceof.ts

@@ -30,25 +30,39 @@ Grammar: TypeScript.tmLanguage
          source.ts meta.var.expr.ts
           ^
           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
-           ^^^^^^^^^
+           ^
            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
-                    ^^
-                    source.ts
+            ^^
+            source.ts keyword.operator.expression.of.ts
+              ^
+              source.ts meta.array.literal.ts meta.brace.square.ts
+               ^
+               source.ts meta.array.literal.ts constant.numeric.decimal.ts
+                ^
+                source.ts meta.array.literal.ts meta.brace.square.ts
+                 ^
+                 source.ts meta.brace.round.ts
+                  ^
+                  source.ts
+                   ^
+                   source.ts meta.block.ts punctuation.definition.block.ts
+                    ^
+                    source.ts meta.block.ts punctuation.definition.block.ts
 >for (const k in{ a: 1 }) {}
  ^^^
- source.ts meta.function-call.ts entity.name.function.ts
+ source.ts keyword.control.loop.ts
     ^
     source.ts
      ^
      source.ts meta.brace.round.ts
       ^^^^^
-      source.ts variable.other.readwrite.ts
+      source.ts meta.var.expr.ts storage.type.ts
            ^
-           source.ts
+           source.ts meta.var.expr.ts
             ^
-            source.ts variable.other.readwrite.ts
+            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
              ^
-             source.ts
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
               ^^
               source.ts keyword.operator.expression.in.ts
                 ^
@@ -72,26 +86,26 @@ Grammar: TypeScript.tmLanguage
                          ^
                          source.ts
                           ^
-                          source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                          source.ts meta.block.ts punctuation.definition.block.ts
                            ^
-                           source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                           source.ts meta.block.ts punctuation.definition.block.ts
 >for (let x of(y)) {}
  ^^^
- source.ts meta.function-call.ts entity.name.function.ts
+ source.ts keyword.control.loop.ts
     ^
     source.ts
      ^
      source.ts meta.brace.round.ts
       ^^^
-      source.ts variable.other.readwrite.ts
+      source.ts meta.var.expr.ts storage.type.ts
          ^
-         source.ts
+         source.ts meta.var.expr.ts
           ^
-          source.ts variable.other.readwrite.ts
+          source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
            ^
-           source.ts
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
             ^^
-            source.ts meta.function-call.ts entity.name.function.ts
+            source.ts keyword.operator.expression.of.ts
               ^
               source.ts meta.brace.round.ts
                ^
@@ -103,26 +117,26 @@ Grammar: TypeScript.tmLanguage
                   ^
                   source.ts
                    ^
-                   source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                   source.ts meta.block.ts punctuation.definition.block.ts
                     ^
-                    source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                    source.ts meta.block.ts punctuation.definition.block.ts
 >for (const k in(obj)) {}
  ^^^
- source.ts meta.function-call.ts entity.name.function.ts
+ source.ts keyword.control.loop.ts
     ^
     source.ts
      ^
      source.ts meta.brace.round.ts
       ^^^^^
-      source.ts variable.other.readwrite.ts
+      source.ts meta.var.expr.ts storage.type.ts
            ^
-           source.ts
+           source.ts meta.var.expr.ts
             ^
-            source.ts variable.other.readwrite.ts
+            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
              ^
-             source.ts
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
               ^^
-              source.ts meta.function-call.ts entity.name.function.ts
+              source.ts keyword.operator.expression.in.ts
                 ^
                 source.ts meta.brace.round.ts
                  ^^^
@@ -134,24 +148,24 @@ Grammar: TypeScript.tmLanguage
                       ^
                       source.ts
                        ^
-                       source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                       source.ts meta.block.ts punctuation.definition.block.ts
                         ^
-                        source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                        source.ts meta.block.ts punctuation.definition.block.ts
 >for (const x of of(1, 2)) {}
  ^^^
- source.ts meta.function-call.ts entity.name.function.ts
+ source.ts keyword.control.loop.ts
     ^
     source.ts
      ^
      source.ts meta.brace.round.ts
       ^^^^^
-      source.ts variable.other.readwrite.ts
+      source.ts meta.var.expr.ts storage.type.ts
            ^
-           source.ts
+           source.ts meta.var.expr.ts
             ^
-            source.ts variable.other.readwrite.ts
+            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
              ^
-             source.ts
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
               ^^
               source.ts keyword.operator.expression.of.ts
                 ^
@@ -175,18 +189,20 @@ Grammar: TypeScript.tmLanguage
                           ^
                           source.ts
                            ^
-                           source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                           source.ts meta.block.ts punctuation.definition.block.ts
                             ^
-                            source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                            source.ts meta.block.ts punctuation.definition.block.ts
 >for (; void of(); ) {}
  ^^^
- source.ts meta.function-call.ts entity.name.function.ts
+ source.ts keyword.control.loop.ts
     ^
     source.ts
      ^
      source.ts meta.brace.round.ts
-      ^^
-      source.ts
+      ^
+      source.ts punctuation.terminator.statement.ts
+       ^
+       source.ts
         ^^^^
         source.ts keyword.operator.expression.void.ts
             ^
@@ -197,16 +213,18 @@ Grammar: TypeScript.tmLanguage
                source.ts meta.brace.round.ts
                 ^
                 source.ts meta.brace.round.ts
-                 ^^
-                 source.ts
+                 ^
+                 source.ts punctuation.terminator.statement.ts
+                  ^
+                  source.ts
                    ^
                    source.ts meta.brace.round.ts
                     ^
                     source.ts
                      ^
-                     source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                     source.ts meta.block.ts punctuation.definition.block.ts
                       ^
-                      source.ts meta.objectliteral.ts punctuation.definition.block.ts
+                      source.ts meta.block.ts punctuation.definition.block.ts
 >const of=1;
  ^^^^^
  source.ts meta.var.expr.ts storage.type.ts
