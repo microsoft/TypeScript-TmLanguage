@@ -64,20 +64,23 @@ variables:
   matchingBraces: (\{([^\{\}]|(\{([^\{\}]|\{[^\{\}]*\})*\}))*\})
   matchingBrackets: (\[([^\[\]]|(\[([^\[\]]|\[[^\[\]]*\])*\]))*\])
   inlineComment: \/\*([^\*]|(\*[^\/]))*\*\/
+  nonCapturingInlineComment: \/\*(?:[^\*]|\*(?!\/))*\*\/
   startOfDeclaration: '{{startOfIdentifier}}(?:(\bexport)\s+)?(?:(\bdeclare)\s+)?'
   lookBehindOfPossiblyMultilineArrowWithDestructuring: (?<=[(=,])
   lookBehindOfPossiblyMultilineArrow: (?<=[(=,]|=>|{{lookBehindReturn}})
   lookBehindOfObjectMemberPossiblyMultilineArrow: (?<=:)
   # Identifier start | matching braces | matching parenthesis | matching square brackets
-  typeParamersStart: (((const\s+)?[_$[:alpha:]])|{{matchingBraces}}|{{matchingParenthesis}}|{{matchingBrackets}})
-  typeParameters: (<\s*{{typeParamersStart}}([^=<>]|=[^<]|\<\s*{{typeParamersStart}}([^=<>]|=[^<]|\<\s*{{typeParamersStart}}([^=<>]|=[^<])*\>)*\>)*>\s*)
+  typeParamersStart: (?:{{nonCapturingInlineComment}}\s*)*(((const\s+)?[_$[:alpha:]])|{{matchingBraces}}|{{matchingParenthesis}}|{{matchingBrackets}})
+  typeParameterNestedStart: (?:{{nonCapturingInlineComment}}\s*)*(((const\s+)?[_$[:alpha:]])|{{matchingBraces}}|{{matchingParenthesis}}|{{matchingBrackets}}|{{quotedStrings}}|(?>-?[0-9]+(?:\.[0-9]+)?))
+  typeParameters: (<\s*{{typeParamersStart}}([^=<>]|=[^<]|\<\s*{{typeParameterNestedStart}}([^=<>]|=[^<]|\<\s*{{typeParameterNestedStart}}([^=<>]|=[^<])*\>)*\>)*>\s*)
   # Identifier start | matching braces | matching parenthesis | matching square brackets | matching strings
-  typeArgumentsStart: (((keyof|infer|typeof|readonly)\s+)|(({{identifier}}|{{matchingBraces}}|{{matchingParenthesis}}|{{matchingBrackets}}|{{quotedStrings}})(?=\s*([\<\>\,\.\[]|=>|&(?!&)|\|(?!\|)))))
+  typeArgumentsStart: ({{nonCapturingInlineComment}}\s*)*(((keyof|infer|typeof|readonly)\s+)|(({{identifier}}|{{matchingBraces}}|{{matchingParenthesis}}|{{matchingBrackets}}|{{quotedStrings}})(?=\s*(?:{{nonCapturingInlineComment}}\s*)*([\<\>\,\.\[]|=>|&(?!&)|\|(?!\|)))))
   typeArgumentsInnerExpressionPart: '[^<>\(]|{{matchingParenthesis}}|(?<==)\>'
   typeArguments: '<\s*{{typeArgumentsStart}}({{typeArgumentsInnerExpressionPart}}|\<\s*{{typeArgumentsStart}}(({{typeArgumentsInnerExpressionPart}}|\<\s*{{typeArgumentsStart}}({{typeArgumentsInnerExpressionPart}})*(?<!=)\>))*(?<!=)\>)*(?<!=)>'
+  jsdocQuotedStrings: (?<!\\)(\'(?:[^\'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*\')|(?<!\\)(\"(?:[^\"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*\")
   possiblyMultilineTypeArgument: (<\s*[\{\[\(]\s*$)
   functionCallLookup: \s*(?:(\?\.\s*)|(\!))?(({{typeArguments}}\s*)?\()
-  functionCallNamedTarget: (({{identifier}})(\s*{{propertyAccessPreIdentifier}}({{propertyIdentifier}}))*)|({{propertyAccessPreIdentifier}}{{propertyIdentifier}})
+  functionCallNamedTarget: (((?<![_$[:alnum:]]){{identifier}})(\s*{{propertyAccessPreIdentifier}}({{propertyIdentifier}}))*)|({{propertyAccessPreIdentifier}}{{propertyIdentifier}})
   functionCallTarget: (({{functionCallNamedTarget}})|(?<=[\)]))
   possiblyMultilineCallWithTypeArguments: \s*(?:(\?\.\s*)|(\!))?{{possiblyMultilineTypeArgument}}
   possiblyType: \s*([^<>\(\)\{\}]|\<([^<>]|\<([^<>]|\<[^<>]+\>)+\>)+\>|\([^\(\)]+\)|\{[^\{\}]+\})+
@@ -274,7 +277,7 @@ repository:
     # let/var
     - name: meta.var.expr.ts
       begin: (?={{varExprStart}})
-      end: (?!{{varExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindLet}}|{{lookBehindVar}})(?=\s*$)))
+      end: (?!{{varExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindLet}}|{{lookBehindVar}})(?=\s*$)))
       patterns:
       - begin: '{{varExprStart}}\s*'
         beginCaptures:
@@ -289,7 +292,7 @@ repository:
       - begin: (,)\s*(?=$|\/\/)
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -304,7 +307,7 @@ repository:
         '1': { name: keyword.control.export.ts }
         '2': { name: storage.modifier.ts }
         '3': { name: storage.type.ts }
-      end: (?!{{constExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindConst}})(?=\s*$)))
+      end: (?!{{constExprStart}})((?=^|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindConst}})(?=\s*$)))
       patterns:
       - begin: '{{constExprStart}}\s*'
         beginCaptures:
@@ -319,7 +322,7 @@ repository:
       - begin: (,)\s*(?=$|\/\/)
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -334,7 +337,7 @@ repository:
         '1': { name: keyword.control.export.ts }
         '2': { name: storage.modifier.ts }
         '3': { name: storage.type.ts }
-      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindUsing}}|{{lookBehindAwaitUsing}})(?=\s*$)))
+      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|{{endOfStatement}})|((?<!{{lookBehindUsing}}|{{lookBehindAwaitUsing}})(?=\s*$)))
       patterns:
       - begin: '{{usingExprStart}}\s*'
         beginCaptures:
@@ -348,7 +351,7 @@ repository:
       - begin: (,)\s*((?!\S)|(?=\/\/))
         beginCaptures:
           '1': { name: punctuation.separator.comma.ts }
-        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)\s+)|^\s*$))|((?<=\S)(?=\s*$)))
+        end: (?<!,)(((?==|;|}|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|^\s*$))|((?<=\S)(?=\s*$)))
         patterns:
         - include: '#single-line-comment-consuming-line-ending'
         - include: '#comment'
@@ -360,11 +363,11 @@ repository:
     patterns:
     - name: meta.var-single-variable.expr.ts
       begin: |-
-        (?x)({{identifier}})(\!)?(?={{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{identifier}})(\!)?(?={{functionLikeAssignmentOrType}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts entity.name.function.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
@@ -372,7 +375,7 @@ repository:
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
@@ -380,7 +383,7 @@ repository:
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.readwrite.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
 
@@ -388,17 +391,17 @@ repository:
     patterns:
     - name: meta.var-single-variable.expr.ts
       begin: |-
-        (?x)({{identifier}})(?={{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{identifier}})(?={{functionLikeAssignmentOrType}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts entity.name.function.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
     - name: meta.var-single-variable.expr.ts
       begin: ({{identifier}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts }
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+)|({{endOfStatement}}))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
       patterns:
       - include: '#var-single-variable-type-annotation'
 
@@ -412,14 +415,14 @@ repository:
     patterns:
     - name: meta.object-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\{)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#object-binding-pattern'
       - include: '#type-annotation'
       - include: '#comment'
     - name: meta.array-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\[)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#array-binding-pattern'
       - include: '#type-annotation'
@@ -429,14 +432,14 @@ repository:
     patterns:
     - name: meta.object-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\{)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#object-binding-pattern-const'
       - include: '#type-annotation'
       - include: '#comment'
     - name: meta.array-binding-pattern-variable.ts
       begin: (?<!=|:|{{lookBehindOf}}|{{lookBehindIn}})\s*(?=\[)
-      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)\s+))
+      end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(])))
       patterns:
       - include: '#array-binding-pattern-const'
       - include: '#type-annotation'
@@ -663,11 +666,48 @@ repository:
     - include: '#punctuation-comma'
 
   field-declaration:
-    name: meta.field.declaration.ts
-    begin: (?x)(?<!\()(?:{{startOfIdentifier}}(readonly)\s+)?(?=\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
-    beginCaptures:
-      '1': { name: storage.modifier.ts }
-    end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+    patterns:
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<!\()(?<!\})(?:{{startOfIdentifier}}(readonly)\s+)?(?:(?<!\s)(?=\s*(?<![_$[:alnum:]]){{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))|(?<![_$[:alnum:]])(?={{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$)))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: meta.definition.property.ts entity.name.function.ts }
+        '3': { name: keyword.operator.optional.ts }
+        '4': { name: keyword.operator.definiteassignment.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyIdentifier}})(?=\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: meta.definition.property.ts variable.object.property.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyNameWithPrivate}})(?=\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2':
+          patterns:
+          - include: '#string'
+          - include: '#array-literal'
+          - include: '#numeric-literal'
+          - name: meta.definition.property.ts variable.object.property.ts
+            match: '{{propertyIdentifier}}'
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+
+  field-declaration-body:
     patterns:
     - include: '#variable-initializer'
     - include: '#type-annotation'
@@ -678,7 +718,7 @@ repository:
     # function assignment |
     # typeannotation is fn type: < | () | (... | (param: | (param, | (param? | (param= | (param) =>
     - match: |-
-        (?x)({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
       captures:
         '1': { name: meta.definition.property.ts entity.name.function.ts }
         '2': { name: keyword.operator.optional.ts }
@@ -769,7 +809,7 @@ repository:
       - include: '#function-body'
     # new or call signature
     - name: meta.method.declaration.ts
-      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:(?:\s*\b(new)\b(?!:){{endOfIdentifier}})|(?:(\*)\s*)?)(?=\s*({{typeParameters}})?[\(])'
+      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:(?:(?:(?<!\s)\s*)?\b(new)\b(?!:){{endOfIdentifier}})|(?:(\*)\s*)?)(?:(?<!\s)(?=\s*({{typeParameters}})?[\(])|(?=(?:{{typeParameters}})?[\(]))'
       beginCaptures:
         '1': { name: storage.modifier.ts } # captures keyword (override)
         '2': { name: storage.modifier.ts } # captures keyword (public or private or protected)
@@ -783,7 +823,7 @@ repository:
       - include: '#function-body'
     # method, accessor
     - name: meta.method.declaration.ts
-      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?=\s*({{propertyName}}\s*(\??))\s*({{typeParameters}})?[\(])'
+      begin: '(?x)(?<!\}){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?=\s*({{propertyName}}\s*(\??))\s*({{typeParameters}})?[\(])'
       beginCaptures:
         '1': { name: storage.modifier.ts } # captures keyword (override)
         '2': { name: storage.modifier.ts } # captures keyword (public or private or protected)
@@ -794,6 +834,45 @@ repository:
       end: (?=\}|;|,|$)|(?<=\})
       patterns:
       - include: '#method-declaration-name'
+      - include: '#function-body'
+    # compact identifier/constructor method immediately following a closing brace (plain captures avoid capture re-tokenization on minified classes)
+    - name: meta.method.declaration.ts
+      begin: '(?x)(?<=\})(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?:(constructor)|({{identifier}}))(?=\s*\??\s*({{typeParameters}})?[\(])'
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: storage.modifier.ts }
+        '3': { name: storage.modifier.ts }
+        '4': { name: storage.modifier.async.ts }
+        '5': { name: storage.type.property.ts }
+        '6': { name: keyword.generator.asterisk.ts }
+        '7': { name: storage.type.ts }
+        '8': { name: meta.definition.method.ts entity.name.function.ts }
+      end: (?=\}|;|,|$)|(?<=\})
+      patterns:
+      - name: keyword.operator.optional.ts
+        match: \?
+      - include: '#function-body'
+    # compact quoted/numeric/computed method immediately following a closing brace
+    - name: meta.method.declaration.ts
+      begin: '(?x)(?<=\})(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?({{propertyName}})(?=\s*\??\s*({{typeParameters}})?[\(])'
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: storage.modifier.ts }
+        '3': { name: storage.modifier.ts }
+        '4': { name: storage.modifier.async.ts }
+        '5': { name: storage.type.property.ts }
+        '6': { name: keyword.generator.asterisk.ts }
+        '7':
+          patterns:
+          - include: '#string'
+          - include: '#array-literal'
+          - include: '#numeric-literal'
+          - name: meta.definition.method.ts entity.name.function.ts
+            match: '{{identifier}}'
+      end: (?=\}|;|,|$)|(?<=\})
+      patterns:
+      - name: keyword.operator.optional.ts
+        match: \?
       - include: '#function-body'
 
   object-literal-method-declaration:
@@ -832,7 +911,7 @@ repository:
     patterns:
     # arrow with single parameter without parenthesis
     - name: meta.arrow.ts
-      match: (?:{{startOfIdentifier}}(\basync)\s+)?({{identifier}})\s*(?==>)
+      match: (?:{{startOfIdentifier}}(\basync)\s+)?(?<![_$[:alnum:]])({{identifier}})\s*(?==>)
       captures:
         '1': { name: storage.modifier.async.ts }
         '2': { name: variable.parameter.ts }
@@ -1101,7 +1180,7 @@ repository:
   #type alias
   type-alias-declaration:
     name: meta.type.declaration.ts
-    begin: '{{startOfDeclaration}}\b(type)\b\s+({{identifier}})\s*'
+    begin: '{{startOfDeclaration}}\b(type)\b\s+(?!(?:in|instanceof){{endOfIdentifier}})({{identifier}})\s*'
     beginCaptures:
       '1': { name: keyword.control.export.ts }
       '2': { name: storage.modifier.ts }
@@ -1168,7 +1247,7 @@ repository:
 
   import-declaration:
     name: meta.import.ts
-    begin: '{{startOfDeclaration}}\b(import)(?:\s+(type)(?!\s+from))?(?!\s*[:\(]){{endOfIdentifier}}'
+    begin: '{{startOfDeclaration}}\b(import)(?:\s+(type)(?!\s*(?:{{inlineComment}}\s*)*(?:from\b|,|=)))?(?!\s*[:\(]){{endOfIdentifier}}'
     beginCaptures:
       '1': { name: keyword.control.export.ts }
       '2': { name: storage.modifier.ts }
@@ -1180,10 +1259,16 @@ repository:
     - include: '#comment'
     - include: '#string'
     - begin: (?<={{lookBehindImport}})(?!\s*["'])
-      end: \bfrom\b
+      end: \bfrom\b|(?=;)
       endCaptures:
         '0': { name: keyword.control.from.ts }
       patterns:
+      - match: '(?:(?<={{lookBehindImport}}|\*\/)\s*(?:(defer)(?=\s*(?:{{nonCapturingInlineComment}}\s*)*\*)|(source)(?:(?=\s+(?:{{nonCapturingInlineComment}}\s*)*(?!from\b)[_$[:alpha:]])|(?={{nonCapturingInlineComment}}\s*(?!from\b)[_$[:alpha:]])))|^[ \t]*(?:(defer)(?=\s*(?:{{nonCapturingInlineComment}}\s*)*\*)|(source)(?=\s+(?:{{nonCapturingInlineComment}}\s*)*(?!from\b){{identifier}}\s+from\b)))'
+        captures:
+          '1': { name: keyword.control.defer.ts }
+          '2': { name: keyword.control.source.ts }
+          '3': { name: keyword.control.defer.ts }
+          '4': { name: keyword.control.source.ts }
       - include: '#import-export-declaration'
     - include: '#import-export-declaration'
 
@@ -1224,6 +1309,92 @@ repository:
       match: \bfrom\b
     - include: '#import-export-assert-clause'
     - include: '#import-export-clause'
+
+  jsdoc-import-declaration:
+    patterns:
+    - match: ^\s*\*(?!/)
+    - include: '#jsdoc-import-string'
+    - name: meta.block.ts
+      begin: \{
+      beginCaptures:
+        '0': { name: punctuation.definition.block.ts }
+      end: (\})|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)
+      endCaptures:
+        '1': { name: punctuation.definition.block.ts }
+      patterns:
+      - match: ^\s*\*(?!/)
+      - include: '#jsdoc-import-clause'
+    - name: keyword.control.from.ts
+      match: \bfrom\b
+    - begin: '{{startOfIdentifier}}(?:(with)|(assert))\s*(\{)'
+      beginCaptures:
+        '1': { name: keyword.control.with.ts }
+        '2': { name: keyword.control.assert.ts }
+        '3': { name: punctuation.definition.block.ts }
+      end: (\})|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)
+      endCaptures:
+        '1': { name: punctuation.definition.block.ts }
+      patterns:
+      - match: ^\s*\*(?!/)
+      - include: '#jsdoc-import-string'
+      - name: meta.object-literal.key.ts
+        match: (?<![_$[:alnum:]])(?:{{identifier}})\s*(?=:)
+      - name: punctuation.separator.key-value.ts
+        match: ':'
+    - match: '{{startOfIdentifier}}(?:(defer)(?=\s*\*)|(source)(?=\s+(?!from\b)[_$[:alpha:]]))'
+      captures:
+        '1': { name: keyword.control.defer.ts }
+        '2': { name: keyword.control.source.ts }
+    - include: '#jsdoc-import-clause'
+
+  jsdoc-string-character-escape:
+    name: constant.character.escape.ts
+    match: \\(?!\*/)(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\{[0-9A-Fa-f]+\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)
+
+  jsdoc-import-string:
+    patterns:
+    - name: string.quoted.double.ts
+      begin: '"'
+      beginCaptures:
+        '0': { name: punctuation.definition.string.begin.ts }
+      end: (")|(?=$|\*/)
+      endCaptures:
+        '1': { name: punctuation.definition.string.end.ts }
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+    - name: string.quoted.single.ts
+      begin: "'"
+      beginCaptures:
+        '0': { name: punctuation.definition.string.begin.ts }
+      end: (')|(?=$|\*/)
+      endCaptures:
+        '1': { name: punctuation.definition.string.end.ts }
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+
+  jsdoc-import-clause:
+    patterns:
+    - match: '{{startOfIdentifier}}(?:(?:(\btype)\s+)?(?:(\bdefault)|(\*(?!/))|({{identifier}})|({{jsdocQuotedStrings}})))\s+(as)\s+(?:(default{{endOfIdentifier}})|({{identifier}})|({{jsdocQuotedStrings}}))'
+      captures:
+        '1': { name: keyword.control.type.ts }
+        '2': { name: keyword.control.default.ts }
+        '3': { name: constant.language.import-export-all.ts }
+        '4': { name: variable.other.readwrite.ts }
+        '5': { name: string.quoted.alias.ts }
+        '8': { name: keyword.control.as.ts }
+        '9': { name: keyword.control.default.ts }
+        '10': { name: variable.other.readwrite.alias.ts }
+        '11': { name: string.quoted.alias.ts }
+    - include: '#punctuation-comma'
+    - name: constant.language.import-export-all.ts
+      match: \*(?!/)
+    - name: keyword.control.default.ts
+      match: \b(default)\b
+    - match: '(?:(\btype)\s+)?(?:({{identifier}})|({{jsdocQuotedStrings}}))'
+      captures:
+        '1': { name: keyword.control.type.ts }
+        '2': { name: variable.other.readwrite.alias.ts }
+        '3': { name: string.quoted.alias.ts }
 
   import-export-assert-clause:
     begin: '{{startOfIdentifier}}(?:(with)|(assert))\s*(\{)'
@@ -1344,7 +1515,17 @@ repository:
       endCaptures:
         '0': { name: meta.brace.round.ts }
       patterns:
+      - begin: ;
+        beginCaptures:
+          '0': { name: punctuation.terminator.statement.ts }
+        end: (?=\))
+        patterns:
+        - include: '#expression'
+        - include: '#punctuation-semicolon'
       - include: '#var-expr'
+      - match: '(?:(?<=[_$[:alnum:]\]}]\s)(?<!(?<![._$[:alnum:]])of\s)(?<!(?<![._$[:alnum:]])in\s)(?<!(?<![._$[:alnum:]])await\s)(?<!(?<![._$[:alnum:]])yield\s)(?<!(?<![._$[:alnum:]])typeof\s)(?<!(?<![._$[:alnum:]])void\s)(?<!(?<![._$[:alnum:]])delete\s)(?<!(?<![._$[:alnum:]])new\s)(?<!(?<![._$[:alnum:]])return\s)(?<!(?<![._$[:alnum:]])throw\s)(?<!(?<![._$[:alnum:]])case\s)(?<!(?<![._$[:alnum:]])instanceof\s)|(?<=[_$[:alnum:]\]}])(?<!(?<![._$[:alnum:]])of)(?<!(?<![._$[:alnum:]])in)(?<!(?<![._$[:alnum:]])await)(?<!(?<![._$[:alnum:]])yield)(?<!(?<![._$[:alnum:]])typeof)(?<!(?<![._$[:alnum:]])void)(?<!(?<![._$[:alnum:]])delete)(?<!(?<![._$[:alnum:]])new)(?<!(?<![._$[:alnum:]])return)(?<!(?<![._$[:alnum:]])throw)(?<!(?<![._$[:alnum:]])case)(?<!(?<![._$[:alnum:]])instanceof)\s+)(of){{endOfIdentifier}}(?=\s*\()'
+        captures:
+          '1': { name: keyword.operator.expression.of.ts }
       - include: '#expression'
       - include: '#punctuation-semicolon'
 
@@ -1445,12 +1626,12 @@ repository:
         '1': { name: constant.numeric.decimal.ts }
     - name: meta.object.member.ts
       match: |-
-        (?x)(?:({{identifier}})\s*(?=({{inlineComment}}\s*)*:(\s*{{inlineComment}})*{{functionOrArrowLookup}}))
+        (?x)(?<![_$[:alnum:]])(?:({{identifier}})\s*(?=({{inlineComment}}\s*)*:(\s*{{inlineComment}})*{{functionOrArrowLookup}}))
       captures:
         '0': { name: meta.object-literal.key.ts }
         '1': { name: entity.name.function.ts }
     - name: meta.object.member.ts
-      match: (?:{{identifier}})\s*(?=({{inlineComment}}\s*)*:)
+      match: (?<![_$[:alnum:]])(?:{{identifier}})\s*(?=({{inlineComment}}\s*)*:)
       captures:
         '0': { name: meta.object-literal.key.ts }
     - name: meta.object.member.ts
@@ -1461,7 +1642,7 @@ repository:
       patterns:
       - include: '#expression'
     - name: meta.object.member.ts
-      match: ({{identifier}})\s*(?=,|\}|$|\/\/|\/\*)
+      match: (?<![_$[:alnum:]])({{identifier}})\s*(?=,|\}|$|\/\/|\/\*)
       captures:
         '1': { name: variable.other.readwrite.ts }
     - name: meta.object.member.ts
@@ -1737,7 +1918,7 @@ repository:
     - name: keyword.operator.expression.delete.ts
       match: '{{startOfIdentifier}}delete{{endOfIdentifier}}'
     - name: keyword.operator.expression.in.ts
-      match: '{{startOfIdentifier}}in{{endOfIdentifier}}(?!\()'
+      match: '{{startOfIdentifier}}in{{endOfIdentifier}}'
     - name: keyword.operator.expression.of.ts
       match: '{{startOfIdentifier}}of{{endOfIdentifier}}(?!\()'
     - name: keyword.operator.expression.instanceof.ts
@@ -2200,7 +2381,7 @@ repository:
     - include: '#object-identifiers'
     # function and method assignment
     - match: |-
-        (?x)(?:{{propertyAccess}}\s*)?({{identifier}})(?=\s*={{functionOrArrowLookup}})
+        (?x)(?:{{propertyAccess}}\s*|(?<![_$[:alnum:]]))({{identifier}})(?=\s*={{functionOrArrowLookup}})
       captures:
         '1': { name: punctuation.accessor.ts }
         '2': { name: punctuation.accessor.optional.ts }
@@ -2228,7 +2409,7 @@ repository:
     patterns:
     # class
     - name: support.class.ts
-      match: ({{identifier}})(?=\s*{{propertyAccessPreIdentifier}}prototype\b(?!\$))
+      match: (?<![_$[:alnum:]])({{identifier}})(?=\s*{{propertyAccessPreIdentifier}}prototype\b(?!\$))
     # object properties
     - match: |-
         (?x){{propertyAccess}}\s*(?:
@@ -2242,7 +2423,7 @@ repository:
         '4': { name: variable.other.object.property.ts }
     # objects
     - match: |-
-        (?x)(?:
+        (?x)(?<![_$[:alnum:]])(?:
           ({{constantIdentifier}}) |
           ({{identifier}})
         )(?=\s*{{propertyAccessPreIdentifier}}{{propertyIdentifier}})
@@ -2714,7 +2895,7 @@ repository:
     - include: '#template-raw'
     - include: '#template-call'
     - contentName: string.template.ts
-      begin: '({{identifier}})?(`)'
+      begin: '((?<![_$[:alnum:]]){{identifier}})?(`)'
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
         '2': { name: string.template.ts punctuation.definition.string.template.begin.ts }
@@ -2746,17 +2927,17 @@ repository:
 
   template-call:
     patterns:
-    - begin: (?=(({{identifier}}\s*{{propertyAccessPreIdentifier}})*|({{propertyAccessPreIdentifier}})?)({{identifier}})({{typeArguments}}\s*)?`)
+    - begin: (?=((?<![_$[:alnum:]])({{identifier}}\s*{{propertyAccessPreIdentifier}})*({{identifier}})|({{propertyAccessPreIdentifier}})({{identifier}}))({{typeArguments}}\s*)?`)
       end: (?=`)
       patterns:
-      - begin: (?=(({{identifier}}\s*{{propertyAccessPreIdentifier}})*|({{propertyAccessPreIdentifier}})?)({{identifier}}))
+      - begin: (?=((?<![_$[:alnum:]])({{identifier}}\s*{{propertyAccessPreIdentifier}})*({{identifier}})|({{propertyAccessPreIdentifier}})({{identifier}})))
         end: (?=({{typeArguments}}\s*)?`)
         patterns:
         - include: '#support-function-call-identifiers'
         - name: entity.name.function.tagged-template.ts
           match: ({{identifier}})
       - include: '#type-arguments'
-    - begin: ({{identifier}})?\s*(?=({{typeArguments}}\s*)`)
+    - begin: ((?<![_$[:alnum:]]){{identifier}})?\s*(?=({{typeArguments}}\s*)`)
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
       end: (?=`)
@@ -2785,7 +2966,7 @@ repository:
     patterns:
     - include: '#template-call'
     - contentName: string.template.ts
-      begin: '({{identifier}})?(`)'
+      begin: '((?<![_$[:alnum:]]){{identifier}})?(`)'
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
         '2': { name: string.template.ts punctuation.definition.string.template.begin.ts }
@@ -2813,7 +2994,7 @@ repository:
   regex:
     patterns:
     - name: string.regexp.ts
-      begin: (?<!\+\+|--|})(?<=[=(:,\[?+!]|{{lookBehindReturn}}|{{lookBehindCase}}|=>|&&|\|\||\*\/)\s*(\/)(?![\/*])(?=(?:[^\/\\\[\()]|\\.|\[([^\]\\]|\\.)+\]|\(([^\)\\]|\\.)+\))+\/{{regexpTail}})
+      begin: (?<!\+\+|--|})(?<=[=(:,\[?+!]|{{lookBehindReturn}}|{{lookBehindThrow}}|{{lookBehindDefault}}|{{lookBehindCase}}|=>|&&|\|\||\*\/)\s*(\/)(?![\/*])(?=(?:[^\/\\\[\()]|\\.|\[([^\]\\]|\\.)+\]|\(([^\)\\]|\\.)+\))+\/{{regexpTail}})
       beginCaptures:
         '1': { name: punctuation.definition.string.begin.ts }
       end: (/)([dgimsuvy]*)
@@ -2824,7 +3005,7 @@ repository:
       - include: '#regexp'
     # Check if complete regexp syntax
     - name: string.regexp.ts
-      begin: ((?<![_$[:alnum:])\]]|\+\+|--|}|\*\/)|((?<={{lookBehindReturn}}|{{lookBehindCase}}))\s*){{completeRegexp}}
+      begin: ((?<![_$[:alnum:])\]]|\+\+|--|}|\*\/)|((?<={{lookBehindReturn}}|{{lookBehindThrow}}|{{lookBehindDefault}}|{{lookBehindCase}}))\s*){{completeRegexp}}
       beginCaptures:
         '0': { name: punctuation.definition.string.begin.ts }
       end: (/)([dgimsuvy]*)
@@ -2881,7 +3062,7 @@ repository:
         '1': {name: punctuation.definition.character-class.regexp }
       patterns:
       - name: constant.other.character-class.range.regexp
-        match: (?:.|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Z])|(\\.))\-(?:[^\]\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Z])|(\\.))
+        match: (?:[^\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))\-(?:[^\]\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))
         captures:
           '1': { name: constant.character.numeric.regexp }
           '2': { name: constant.character.control.regexp }
@@ -2899,7 +3080,7 @@ repository:
     - name: constant.character.numeric.regexp
       match: \\([0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4})
     - name: constant.character.control.regexp
-      match: \\c[A-Z]
+      match: \\c[A-Za-z]
     - name: constant.character.escape.backslash.regexp
       match: \\.
 
@@ -3058,6 +3239,21 @@ repository:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
         '3': { name: constant.language.symbol-type.jsdoc }
+    # @see [text](url) markdown link
+    - match: |-
+        (?x)
+        ((@)see)
+        \s+
+        (\[)((?:[^\]*\n]|\*(?!/))+)(\])(\()((?:[^)\s*(\\\n]|\\(?!\*/)[^\s\n]|\*(?!/)|\((?:[^)\s*\\\n]|\\(?!\*/)[^\s\n]|\*(?!/))*\))+)(\))
+      captures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+        '3': { name: punctuation.definition.bracket.square.begin.jsdoc }
+        '4': { name: constant.other.description.jsdoc }
+        '5': { name: punctuation.definition.bracket.square.end.jsdoc }
+        '6': { name: punctuation.definition.bracket.round.begin.jsdoc }
+        '7': { name: variable.other.link.underline.jsdoc }
+        '8': { name: punctuation.definition.bracket.round.end.jsdoc }
     # @see namepathOrURL
     - match: |-
         (?x)
@@ -3089,10 +3285,32 @@ repository:
         '2': { name: punctuation.definition.block.tag.jsdoc }
         '3': { name: variable.other.link.underline.jsdoc }
         '4': { name: entity.name.type.instance.jsdoc }
-    # @template Foo,Bar
+    # @import { Foo } from "./mod"
+    - begin: (?:(?<=/\*\*)|^[ \t]*(?:\*(?!/))?)[ \t]*((@)import)(?=\s|$)
+      beginCaptures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+      end: (?=\*/)|(?=;)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)|(?<=["'])(?![ \t]*(?:with|assert|from)\b)|(?<=\})(?![ \t]*from\b|[ \t]*$)|(?=^[ \t]*+(?:\*(?!/)[ \t]*+)?+(?!from\b|["']|\{|\*(?!/)|(?:with|assert)\s*\{|defer\s*\*|source\s+(?!from\b){{identifier}}\s+from\b|{{identifier}}\s+from\b))
+      patterns:
+      - include: '#jsdoc-import-declaration'
+    # @template / @typeParam [Name=Default]
     - match: |-
         (?x)
-        ((@)template)
+        ((@)(?:template|typeParam))
+        \s+
+        (\[)[ \t]*+([A-Za-z_$][\w$]*)[ \t]*+(=)[ \t]*+((?>(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?>(?:[^\[\]*\n]|\*(?!/))*)\])+)(?>(?:[ \t]++(?>(?:"(?:[^"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*"|'(?:[^'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*'|[^\[\]*\s]|\*(?!/)|\[(?>(?:[^\[\]*\n]|\*(?!/))*)\])+))*))[ \t]*+(\])
+      captures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+        '3': { name: punctuation.definition.optional-value.begin.bracket.square.jsdoc }
+        '4': { name: variable.other.jsdoc }
+        '5': { name: keyword.operator.assignment.jsdoc }
+        '6': { name: entity.name.type.instance.jsdoc }
+        '7': { name: punctuation.definition.optional-value.end.bracket.square.jsdoc }
+    # @template / @typeParam Foo,Bar
+    - match: |-
+        (?x)
+        ((@)(?:template|typeParam))
         \s+
         # One or more valid identifiers
         (
@@ -3113,8 +3331,8 @@ repository:
           # patterns:
           # - name: punctuation.delimiter.object.comma.jsdoc
           #   match: ','
-    # @template {Constraint} Foo
-    - begin: (?x)((@)template)\s+(?={)
+    # @template / @typeParam {Constraint} Foo
+    - begin: (?x)((@)(?:template|typeParam))\s+(?={)
       beginCaptures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
@@ -3211,7 +3429,7 @@ repository:
           |namespace|private|protected|returns?|satisfies|suppress|this|throws|type
           |yields?)
         )
-        \s+(?={)
+        \s+(?=\{(?!@))
       beginCaptures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
@@ -3231,7 +3449,7 @@ repository:
         \s+
         (
           (?:
-            [^{}@\s*] | \*[^/]
+            <(?:[^<>*\n]|<[^<>*\n]*>)*> | [^{}@\s*] | \*(?!/)
           )+
         )
       captures:
@@ -3251,6 +3469,15 @@ repository:
       endCaptures:
         '0': { name: variable.other.jsdoc }
         '1': { name: punctuation.definition.string.end.jsdoc }
+    # @default { ... } object/JSON value
+    - contentName: variable.other.jsdoc
+      begin: ((@)default(?:value)?)\s+(?=\{(?!@))
+      beginCaptures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+      end: (?<=\})|(?=$|\*/|@)
+      patterns:
+      - include: '#jsdoc-default-brackets'
     # Tags followed by an arbitrary value
     # -  @<tag> value
     - match: ((@)(?:default(?:value)?|license|tutorial|variation|version))\s+([^\s*]+)
@@ -3273,12 +3500,12 @@ repository:
         |callback|chainable|class|classdesc|code|config|const|constant|constructor|constructs|copyright
         |default|defaultvalue|define|deprecated|desc|description|dict|emits|enum|event|example|exception
         |exports?|extends|extension(?:_?for)?|external|externs|file|fileoverview|final|fires|for|func
-        |function|generator|global|hideconstructor|host|ignore|implements|implicitCast|inherit[Dd]oc
+        |function|generator|global|hideconstructor|host|ignore|implements|implicitCast|import|inherit[Dd]oc
         |inner|instance|interface|internal|kind|lends|license|listens|main|member|memberof!?|method
         |mixes|mixins?|modifies|module|name|namespace|noalias|nocollapse|nocompile|nosideeffects
         |override|overview|package|param|polymer(?:Behavior)?|preserve|private|prop|property|protected
         |public|read[Oo]nly|record|require[ds]|returns?|see|since|static|struct|submodule|summary
-        |suppress|template|this|throws|todo|tutorial|type|typedef|unrestricted|uses|var|variation
+        |suppress|template|this|throws|todo|tutorial|type|typedef|typeParam|unrestricted|uses|var|variation
         |version|virtual|writeOnce|yields?)
         \b
       captures:
@@ -3289,6 +3516,26 @@ repository:
       captures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
+
+  jsdoc-default-brackets:
+  # Balanced brackets for @default object values, skipping quoted strings and recovering at */ or next tag
+    patterns:
+    - begin: '"'
+      end: '"|(?=$|\*/)'
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+    - begin: "'"
+      end: "'|(?=$|\\*/)"
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+    - begin: '\{'
+      end: '\}|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)'
+      patterns:
+      - include: '#jsdoc-default-brackets'
+    - begin: '\['
+      end: '\]|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)'
+      patterns:
+      - include: '#jsdoc-default-brackets'
 
   brackets:
   # Balanced brackets (square or curly)
@@ -3321,7 +3568,7 @@ repository:
       endCaptures:
         '0': { name: punctuation.definition.bracket.curly.end.jsdoc }
       patterns:
-      - match: \G((?=https?://)(?:[^|}\s*]|\*[/])+)(\|)?
+      - match: \G((?=https?://)(?:[^|}\s*]|\*(?!/))+)(\|)?
         captures:
           '1': { name: variable.other.link.underline.jsdoc }
           '2': { name: punctuation.separator.pipe.jsdoc }

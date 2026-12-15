@@ -1,0 +1,1120 @@
+original file
+-----------------------------------
+/**
+ * @import { Foo, Bar as Baz } from "./mod"
+ * @import * as ns from "./ns"
+ * @import defer * as dns from "./dns"
+ * @import { defer, source } from "./names"
+ * @import { $foo as $bar } from "./dollar"
+ * @import { "foo\"bar" as Escaped } from "./esc"
+ * @import * as "ns" from "./ns-quoted"
+ * @import { Foo } from "./mod" with { type: "json" }
+ * @import { Inline } from "pkg" with { "resolution-mode": "import" } See {@link Inline}.
+ * * Bullet item after import.
+ * @import {
+ *   Qux
+ * } from "./multi"
+ * @import { Multi }
+ * from "./multi2"
+ * @import { AfterFrom } from
+ *   "./multi3"
+ * @import
+ * { Split } from "./split"
+ * Plain description after import.
+ * Resolves CSS @import rules.
+ * Returns the list of resolved files.
+ */
+/**
+ * @import { Unclosed
+ * @returns {number} value
+ */
+/**
+ * @import { Foo } from "./mod" with { type: "json"
+ * @param {string} x
+ */
+/** @import { Unfinished */
+/** @import { Foo } from "unclosed */
+/** @import { Foo } from "./m" // note */
+/** @import { Foo } from "mod" @type {Foo} */
+/** @import { Foo; @type {Bar} */
+/** @import { Foo } from "./mod"; see docs */
+/**
+ * @import { Foo } from "./mod\
+ * @param x desc
+ */
+/** @import Foo from "\*/
+/** @import { "*/ const s = "ok";
+/** @import `foo */ const t = `ok`;
+const x = 1;
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @import { Foo, Bar as Baz } from "./mod"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts comment.block.documentation.ts meta.block.ts punctuation.separator.comma.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^^^
+                   source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.ts
+                      ^
+                      source.ts comment.block.documentation.ts meta.block.ts
+                       ^^
+                       source.ts comment.block.documentation.ts meta.block.ts keyword.control.as.ts
+                         ^
+                         source.ts comment.block.documentation.ts meta.block.ts
+                          ^^^
+                          source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                             ^
+                             source.ts comment.block.documentation.ts meta.block.ts
+                              ^
+                              source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                               ^
+                               source.ts comment.block.documentation.ts
+                                ^^^^
+                                source.ts comment.block.documentation.ts keyword.control.from.ts
+                                    ^
+                                    source.ts comment.block.documentation.ts
+                                     ^
+                                     source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                      ^^^^^
+                                      source.ts comment.block.documentation.ts string.quoted.double.ts
+                                           ^
+                                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import * as ns from "./ns"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts constant.language.import-export-all.ts
+             ^
+             source.ts comment.block.documentation.ts
+              ^^
+              source.ts comment.block.documentation.ts keyword.control.as.ts
+                ^
+                source.ts comment.block.documentation.ts
+                 ^^
+                 source.ts comment.block.documentation.ts variable.other.readwrite.alias.ts
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^^^^
+                    source.ts comment.block.documentation.ts keyword.control.from.ts
+                        ^
+                        source.ts comment.block.documentation.ts
+                         ^
+                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                          ^^^^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts
+                              ^
+                              source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import defer * as dns from "./dns"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^^^^^
+            source.ts comment.block.documentation.ts keyword.control.defer.ts
+                 ^
+                 source.ts comment.block.documentation.ts
+                  ^
+                  source.ts comment.block.documentation.ts constant.language.import-export-all.ts
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^^
+                    source.ts comment.block.documentation.ts keyword.control.as.ts
+                      ^
+                      source.ts comment.block.documentation.ts
+                       ^^^
+                       source.ts comment.block.documentation.ts variable.other.readwrite.alias.ts
+                          ^
+                          source.ts comment.block.documentation.ts
+                           ^^^^
+                           source.ts comment.block.documentation.ts keyword.control.from.ts
+                               ^
+                               source.ts comment.block.documentation.ts
+                                ^
+                                source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                 ^^^^^
+                                 source.ts comment.block.documentation.ts string.quoted.double.ts
+                                      ^
+                                      source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { defer, source } from "./names"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts punctuation.separator.comma.ts
+                    ^
+                    source.ts comment.block.documentation.ts meta.block.ts
+                     ^^^^^^
+                     source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                           ^
+                           source.ts comment.block.documentation.ts meta.block.ts
+                            ^
+                            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                             ^
+                             source.ts comment.block.documentation.ts
+                              ^^^^
+                              source.ts comment.block.documentation.ts keyword.control.from.ts
+                                  ^
+                                  source.ts comment.block.documentation.ts
+                                   ^
+                                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                    ^^^^^^^
+                                    source.ts comment.block.documentation.ts string.quoted.double.ts
+                                           ^
+                                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { $foo as $bar } from "./dollar"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^^
+                   source.ts comment.block.documentation.ts meta.block.ts keyword.control.as.ts
+                     ^
+                     source.ts comment.block.documentation.ts meta.block.ts
+                      ^^^^
+                      source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                          ^
+                          source.ts comment.block.documentation.ts meta.block.ts
+                           ^
+                           source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                            ^
+                            source.ts comment.block.documentation.ts
+                             ^^^^
+                             source.ts comment.block.documentation.ts keyword.control.from.ts
+                                 ^
+                                 source.ts comment.block.documentation.ts
+                                  ^
+                                  source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                   ^^^^^^^^
+                                   source.ts comment.block.documentation.ts string.quoted.double.ts
+                                           ^
+                                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { "foo\"bar" as Escaped } from "./esc"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts string.quoted.alias.ts
+                        ^
+                        source.ts comment.block.documentation.ts meta.block.ts
+                         ^^
+                         source.ts comment.block.documentation.ts meta.block.ts keyword.control.as.ts
+                           ^
+                           source.ts comment.block.documentation.ts meta.block.ts
+                            ^^^^^^^
+                            source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                                   ^
+                                   source.ts comment.block.documentation.ts meta.block.ts
+                                    ^
+                                    source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                                     ^
+                                     source.ts comment.block.documentation.ts
+                                      ^^^^
+                                      source.ts comment.block.documentation.ts keyword.control.from.ts
+                                          ^
+                                          source.ts comment.block.documentation.ts
+                                           ^
+                                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                            ^^^^^
+                                            source.ts comment.block.documentation.ts string.quoted.double.ts
+                                                 ^
+                                                 source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import * as "ns" from "./ns-quoted"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts constant.language.import-export-all.ts
+             ^
+             source.ts comment.block.documentation.ts
+              ^^
+              source.ts comment.block.documentation.ts keyword.control.as.ts
+                ^
+                source.ts comment.block.documentation.ts
+                 ^^^^
+                 source.ts comment.block.documentation.ts string.quoted.alias.ts
+                     ^
+                     source.ts comment.block.documentation.ts
+                      ^^^^
+                      source.ts comment.block.documentation.ts keyword.control.from.ts
+                          ^
+                          source.ts comment.block.documentation.ts
+                           ^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                            ^^^^^^^^^^^
+                            source.ts comment.block.documentation.ts string.quoted.double.ts
+                                       ^
+                                       source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { Foo } from "./mod" with { type: "json" }
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts comment.block.documentation.ts meta.block.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^^^^
+                    source.ts comment.block.documentation.ts keyword.control.from.ts
+                        ^
+                        source.ts comment.block.documentation.ts
+                         ^
+                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                          ^^^^^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts
+                               ^
+                               source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                ^
+                                source.ts comment.block.documentation.ts
+                                 ^^^^
+                                 source.ts comment.block.documentation.ts keyword.control.with.ts
+                                     ^
+                                     source.ts comment.block.documentation.ts
+                                      ^
+                                      source.ts comment.block.documentation.ts punctuation.definition.block.ts
+                                       ^
+                                       source.ts comment.block.documentation.ts
+                                        ^^^^
+                                        source.ts comment.block.documentation.ts meta.object-literal.key.ts
+                                            ^
+                                            source.ts comment.block.documentation.ts punctuation.separator.key-value.ts
+                                             ^
+                                             source.ts comment.block.documentation.ts
+                                              ^
+                                              source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                               ^^^^
+                                               source.ts comment.block.documentation.ts string.quoted.double.ts
+                                                   ^
+                                                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                                    ^
+                                                    source.ts comment.block.documentation.ts
+                                                     ^
+                                                     source.ts comment.block.documentation.ts punctuation.definition.block.ts
+> * @import { Inline } from "pkg" with { "resolution-mode": "import" } See {@link Inline}.
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                    ^
+                    source.ts comment.block.documentation.ts meta.block.ts
+                     ^
+                     source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                      ^
+                      source.ts comment.block.documentation.ts
+                       ^^^^
+                       source.ts comment.block.documentation.ts keyword.control.from.ts
+                           ^
+                           source.ts comment.block.documentation.ts
+                            ^
+                            source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                             ^^^
+                             source.ts comment.block.documentation.ts string.quoted.double.ts
+                                ^
+                                source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                 ^
+                                 source.ts comment.block.documentation.ts
+                                  ^^^^
+                                  source.ts comment.block.documentation.ts keyword.control.with.ts
+                                      ^
+                                      source.ts comment.block.documentation.ts
+                                       ^
+                                       source.ts comment.block.documentation.ts punctuation.definition.block.ts
+                                        ^
+                                        source.ts comment.block.documentation.ts
+                                         ^
+                                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                          ^^^^^^^^^^^^^^^
+                                          source.ts comment.block.documentation.ts string.quoted.double.ts
+                                                         ^
+                                                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                                          ^
+                                                          source.ts comment.block.documentation.ts punctuation.separator.key-value.ts
+                                                           ^
+                                                           source.ts comment.block.documentation.ts
+                                                            ^
+                                                            source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                                             ^^^^^^
+                                                             source.ts comment.block.documentation.ts string.quoted.double.ts
+                                                                   ^
+                                                                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                                                    ^
+                                                                    source.ts comment.block.documentation.ts
+                                                                     ^
+                                                                     source.ts comment.block.documentation.ts punctuation.definition.block.ts
+                                                                      ^^^^^
+                                                                      source.ts comment.block.documentation.ts
+                                                                           ^
+                                                                           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                                                                            ^
+                                                                            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc punctuation.definition.inline.tag.jsdoc
+                                                                             ^^^^
+                                                                             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
+                                                                                 ^
+                                                                                 source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                                                                                  ^^^^^^
+                                                                                  source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.description.jsdoc
+                                                                                        ^
+                                                                                        source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                                                                                         ^^
+                                                                                         source.ts comment.block.documentation.ts
+> * * Bullet item after import.
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ source.ts comment.block.documentation.ts
+> * @import {
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+> *   Qux
+ ^^
+ source.ts comment.block.documentation.ts meta.block.ts
+   ^^^
+   source.ts comment.block.documentation.ts meta.block.ts
+      ^^^
+      source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+> * } from "./multi"
+ ^^
+ source.ts comment.block.documentation.ts meta.block.ts
+   ^
+   source.ts comment.block.documentation.ts meta.block.ts
+    ^
+    source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+     ^
+     source.ts comment.block.documentation.ts
+      ^^^^
+      source.ts comment.block.documentation.ts keyword.control.from.ts
+          ^
+          source.ts comment.block.documentation.ts
+           ^
+           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+            ^^^^^^^
+            source.ts comment.block.documentation.ts string.quoted.double.ts
+                   ^
+                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { Multi }
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+> * from "./multi2"
+ ^^
+ source.ts comment.block.documentation.ts
+   ^
+   source.ts comment.block.documentation.ts
+    ^^^^
+    source.ts comment.block.documentation.ts keyword.control.from.ts
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+          ^^^^^^^^
+          source.ts comment.block.documentation.ts string.quoted.double.ts
+                  ^
+                  source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import { AfterFrom } from
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                       ^
+                       source.ts comment.block.documentation.ts meta.block.ts
+                        ^
+                        source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^^^^
+                          source.ts comment.block.documentation.ts keyword.control.from.ts
+> *   "./multi3"
+ ^^
+ source.ts comment.block.documentation.ts
+   ^^^
+   source.ts comment.block.documentation.ts
+      ^
+      source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+       ^^^^^^^^
+       source.ts comment.block.documentation.ts string.quoted.double.ts
+               ^
+               source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @import
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+> * { Split } from "./split"
+ ^^
+ source.ts comment.block.documentation.ts
+   ^
+   source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+     ^
+     source.ts comment.block.documentation.ts meta.block.ts
+      ^^^^^
+      source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+           ^
+           source.ts comment.block.documentation.ts meta.block.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts
+              ^^^^
+              source.ts comment.block.documentation.ts keyword.control.from.ts
+                  ^
+                  source.ts comment.block.documentation.ts
+                   ^
+                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                    ^^^^^^^
+                    source.ts comment.block.documentation.ts string.quoted.double.ts
+                           ^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * Plain description after import.
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ source.ts comment.block.documentation.ts
+> * Resolves CSS @import rules.
+ ^^^^^^^^^^^^^^^^
+ source.ts comment.block.documentation.ts
+                 ^
+                 source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+                  ^^^^^^
+                  source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                        ^^^^^^^^
+                        source.ts comment.block.documentation.ts
+> * Returns the list of resolved files.
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ source.ts comment.block.documentation.ts
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @import { Unclosed
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^^^^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+> * @returns {number} value
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+              ^^^^^^
+              source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                    ^
+                    source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                     ^
+                     source.ts comment.block.documentation.ts
+                      ^^^^^
+                      source.ts comment.block.documentation.ts
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @import { Foo } from "./mod" with { type: "json"
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts comment.block.documentation.ts meta.block.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^^^^
+                    source.ts comment.block.documentation.ts keyword.control.from.ts
+                        ^
+                        source.ts comment.block.documentation.ts
+                         ^
+                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                          ^^^^^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts
+                               ^
+                               source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                ^
+                                source.ts comment.block.documentation.ts
+                                 ^^^^
+                                 source.ts comment.block.documentation.ts keyword.control.with.ts
+                                     ^
+                                     source.ts comment.block.documentation.ts
+                                      ^
+                                      source.ts comment.block.documentation.ts punctuation.definition.block.ts
+                                       ^
+                                       source.ts comment.block.documentation.ts
+                                        ^^^^
+                                        source.ts comment.block.documentation.ts meta.object-literal.key.ts
+                                            ^
+                                            source.ts comment.block.documentation.ts punctuation.separator.key-value.ts
+                                             ^
+                                             source.ts comment.block.documentation.ts
+                                              ^
+                                              source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                               ^^^^
+                                               source.ts comment.block.documentation.ts string.quoted.double.ts
+                                                   ^
+                                                   source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+> * @param {string} x
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+          ^
+          source.ts comment.block.documentation.ts
+           ^
+           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+            ^^^^^^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^
+                    source.ts comment.block.documentation.ts variable.other.jsdoc
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Unfinished */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^^^^^^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                         ^
+                         source.ts comment.block.documentation.ts meta.block.ts
+                          ^^
+                          source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Foo } from "unclosed */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts
+                     ^^^^
+                     source.ts comment.block.documentation.ts keyword.control.from.ts
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                           ^^^^^^^^^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts
+                                    ^^
+                                    source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Foo } from "./m" // note */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts
+                     ^^^^
+                     source.ts comment.block.documentation.ts keyword.control.from.ts
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                           ^^^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts
+                              ^
+                              source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                               ^^^^^^^^^
+                               source.ts comment.block.documentation.ts
+                                        ^^
+                                        source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Foo } from "mod" @type {Foo} */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts
+                     ^^^^
+                     source.ts comment.block.documentation.ts keyword.control.from.ts
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                           ^^^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts
+                              ^
+                              source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                               ^
+                               source.ts comment.block.documentation.ts
+                                ^
+                                source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+                                 ^^^^
+                                 source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                                     ^
+                                     source.ts comment.block.documentation.ts
+                                      ^
+                                      source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                                       ^^^
+                                       source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                                          ^
+                                          source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                                           ^
+                                           source.ts comment.block.documentation.ts
+                                            ^^
+                                            source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Foo; @type {Bar} */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                  ^^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+                     ^^^^
+                     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
+                           ^^^
+                           source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                              ^
+                              source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
+                               ^
+                               source.ts comment.block.documentation.ts
+                                ^^
+                                source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { Foo } from "./mod"; see docs */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^
+              source.ts comment.block.documentation.ts meta.block.ts
+               ^^^
+               source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                    ^
+                    source.ts comment.block.documentation.ts
+                     ^^^^
+                     source.ts comment.block.documentation.ts keyword.control.from.ts
+                         ^
+                         source.ts comment.block.documentation.ts
+                          ^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                           ^^^^^
+                           source.ts comment.block.documentation.ts string.quoted.double.ts
+                                ^
+                                source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                 ^^^^^^^^^^^
+                                 source.ts comment.block.documentation.ts
+                                            ^^
+                                            source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @import { Foo } from "./mod\
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+           ^
+           source.ts comment.block.documentation.ts
+            ^
+            source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts
+              ^^^
+              source.ts comment.block.documentation.ts meta.block.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts comment.block.documentation.ts meta.block.ts
+                  ^
+                  source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+                   ^
+                   source.ts comment.block.documentation.ts
+                    ^^^^
+                    source.ts comment.block.documentation.ts keyword.control.from.ts
+                        ^
+                        source.ts comment.block.documentation.ts
+                         ^
+                         source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                          ^^^^^
+                          source.ts comment.block.documentation.ts string.quoted.double.ts
+                               ^
+                               source.ts comment.block.documentation.ts string.quoted.double.ts constant.character.escape.ts
+> * @param x desc
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+          ^
+          source.ts comment.block.documentation.ts
+           ^
+           source.ts comment.block.documentation.ts variable.other.jsdoc
+            ^^^^^^
+            source.ts comment.block.documentation.ts
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import Foo from "\*/
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^^^
+             source.ts comment.block.documentation.ts variable.other.readwrite.alias.ts
+                ^
+                source.ts comment.block.documentation.ts
+                 ^^^^
+                 source.ts comment.block.documentation.ts keyword.control.from.ts
+                     ^
+                     source.ts comment.block.documentation.ts
+                      ^
+                      source.ts comment.block.documentation.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                       ^
+                       source.ts comment.block.documentation.ts string.quoted.double.ts
+                        ^^
+                        source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @import { "*/ const s = "ok";
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^
+            source.ts comment.block.documentation.ts
+             ^
+             source.ts comment.block.documentation.ts meta.block.ts punctuation.definition.block.ts
+              ^^
+              source.ts comment.block.documentation.ts meta.block.ts
+                ^^
+                source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+                  ^
+                  source.ts
+                   ^^^^^
+                   source.ts meta.var.expr.ts storage.type.ts
+                        ^
+                        source.ts meta.var.expr.ts
+                         ^
+                         source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                          ^
+                          source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                           ^
+                           source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                            ^
+                            source.ts meta.var.expr.ts
+                             ^
+                             source.ts meta.var.expr.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                              ^^
+                              source.ts meta.var.expr.ts string.quoted.double.ts
+                                ^
+                                source.ts meta.var.expr.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                 ^
+                                 source.ts punctuation.terminator.statement.ts
+>/** @import `foo */ const t = `ok`;
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+            ^^
+            source.ts comment.block.documentation.ts
+              ^^^
+              source.ts comment.block.documentation.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts comment.block.documentation.ts
+                  ^^
+                  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+                    ^
+                    source.ts
+                     ^^^^^
+                     source.ts meta.var.expr.ts storage.type.ts
+                          ^
+                          source.ts meta.var.expr.ts
+                           ^
+                           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                            ^
+                            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                             ^
+                             source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                              ^
+                              source.ts meta.var.expr.ts
+                               ^
+                               source.ts meta.var.expr.ts string.template.ts punctuation.definition.string.template.begin.ts
+                                ^^
+                                source.ts meta.var.expr.ts string.template.ts
+                                  ^
+                                  source.ts meta.var.expr.ts string.template.ts punctuation.definition.string.template.end.ts
+                                   ^
+                                   source.ts punctuation.terminator.statement.ts
+>const x = 1;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts
+           ^
+           source.ts meta.var.expr.ts constant.numeric.decimal.ts
+            ^
+            source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts

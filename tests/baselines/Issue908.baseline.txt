@@ -1,0 +1,200 @@
+original file
+-----------------------------------
+const view = (
+    <InfoTooltip title={tooltip ?? ""}>
+        <ListItemText primary={label ?? <Component ref={clickRef} />} />
+    </InfoTooltip>
+);
+
+-----------------------------------
+
+Grammar: TypeScriptReact.tmLanguage
+-----------------------------------
+>const view = (
+ ^^^^^
+ source.tsx meta.var.expr.tsx storage.type.tsx
+      ^
+      source.tsx meta.var.expr.tsx
+       ^^^^
+       source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx entity.name.function.tsx
+           ^
+           source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+            ^
+            source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+             ^
+             source.tsx meta.var.expr.tsx
+              ^
+              source.tsx meta.var.expr.tsx meta.brace.round.tsx
+>    <InfoTooltip title={tooltip ?? ""}>
+ ^^^^
+ source.tsx meta.var.expr.tsx
+     ^
+     source.tsx meta.var.expr.tsx meta.tag.tsx punctuation.definition.tag.begin.tsx
+      ^^^^^^^^^^^
+      source.tsx meta.var.expr.tsx meta.tag.tsx entity.name.tag.tsx support.class.component.tsx
+                 ^
+                 source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx
+                  ^^^^^
+                  source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx entity.other.attribute-name.tsx
+                       ^
+                       source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx keyword.operator.assignment.tsx
+                        ^
+                        source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.begin.tsx
+                         ^^^^^^^
+                         source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx variable.other.readwrite.tsx
+                                ^
+                                source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx
+                                 ^^
+                                 source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx keyword.operator.logical.tsx
+                                   ^
+                                   source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx
+                                    ^
+                                    source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx string.quoted.double.tsx punctuation.definition.string.begin.tsx
+                                     ^
+                                     source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx string.quoted.double.tsx punctuation.definition.string.end.tsx
+                                      ^
+                                      source.tsx meta.var.expr.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.end.tsx
+                                       ^
+                                       source.tsx meta.var.expr.tsx meta.tag.tsx punctuation.definition.tag.end.tsx
+>        <ListItemText primary={label ?? <Component ref={clickRef} />} />
+ ^^^^^^^^
+ source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx
+         ^
+         source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx punctuation.definition.tag.begin.tsx
+          ^^^^^^^^^^^^
+          source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx entity.name.tag.tsx support.class.component.tsx
+                      ^
+                      source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx
+                       ^^^^^^^
+                       source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx entity.other.attribute-name.tsx
+                              ^
+                              source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx keyword.operator.assignment.tsx
+                               ^
+                               source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.begin.tsx
+                                ^^^^^
+                                source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx variable.other.readwrite.tsx
+                                     ^
+                                     source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx
+                                      ^^
+                                      source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx keyword.operator.logical.tsx
+                                        ^
+                                        source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx
+                                         ^
+                                         source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx punctuation.definition.tag.begin.tsx
+                                          ^^^^^^^^^
+                                          source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx entity.name.tag.tsx support.class.component.tsx
+                                                   ^
+                                                   source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx
+                                                    ^^^
+                                                    source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx entity.other.attribute-name.tsx
+                                                       ^
+                                                       source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx keyword.operator.assignment.tsx
+                                                        ^
+                                                        source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.begin.tsx
+                                                         ^^^^^^^^
+                                                         source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx variable.other.readwrite.tsx
+                                                                 ^
+                                                                 source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.end.tsx
+                                                                  ^
+                                                                  source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx meta.tag.attributes.tsx
+                                                                   ^^
+                                                                   source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx meta.embedded.expression.tsx meta.tag.tsx punctuation.definition.tag.end.tsx
+                                                                     ^
+                                                                     source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx punctuation.section.embedded.end.tsx
+                                                                      ^
+                                                                      source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx meta.tag.attributes.tsx
+                                                                       ^^
+                                                                       source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx meta.tag.tsx punctuation.definition.tag.end.tsx
+>    </InfoTooltip>
+ ^^^^
+ source.tsx meta.var.expr.tsx meta.tag.tsx meta.jsx.children.tsx
+     ^^
+     source.tsx meta.var.expr.tsx meta.tag.tsx punctuation.definition.tag.begin.tsx
+       ^^^^^^^^^^^
+       source.tsx meta.var.expr.tsx meta.tag.tsx entity.name.tag.tsx support.class.component.tsx
+                  ^
+                  source.tsx meta.var.expr.tsx meta.tag.tsx punctuation.definition.tag.end.tsx
+>);
+ ^
+ source.tsx meta.var.expr.tsx meta.brace.round.tsx
+  ^
+  source.tsx punctuation.terminator.statement.tsx
+>
+ ^
+ source.tsx
+
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>const view = (
+>    <InfoTooltip title={tooltip ?? ""}>
+ ^^^^
+ source.ts meta.var.expr.ts
+     ^
+     source.ts meta.var.expr.ts keyword.operator.relational.ts
+      ^^^^^^^^^^^
+      source.ts meta.var.expr.ts variable.other.readwrite.ts
+                 ^
+                 source.ts meta.var.expr.ts
+                  ^^^^^
+                  source.ts meta.var.expr.ts variable.other.readwrite.ts
+                       ^
+                       source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                        ^
+                        source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts
+                         ^^^^^^^^^^^
+                         source.ts meta.var.expr.ts meta.objectliteral.ts
+                                    ^
+                                    source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                     ^
+                                     source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                      ^
+                                      source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts
+                                       ^
+                                       source.ts meta.var.expr.ts keyword.operator.relational.ts
+>        <ListItemText primary={label ?? <Component ref={clickRef} />} />
+ ^^^^^^^^
+ source.ts meta.var.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.relational.ts
+          ^^^^^^^^^^^^
+          source.ts meta.var.expr.ts variable.other.readwrite.ts
+                      ^
+                      source.ts meta.var.expr.ts
+                       ^^^^^^^
+                       source.ts meta.var.expr.ts variable.other.readwrite.ts
+                              ^
+                              source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                               ^
+                               source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts
+                                ^^^^^^^^^^^^^^^^^^^^
+                                source.ts meta.var.expr.ts meta.objectliteral.ts
+                                                    ^^^
+                                                    source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts variable.other.readwrite.ts
+                                                       ^
+                                                       source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts keyword.operator.assignment.ts
+                                                        ^
+                                                        source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts punctuation.definition.block.ts
+                                                         ^^^^^^^^
+                                                         source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts variable.other.readwrite.ts
+                                                                 ^
+                                                                 source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts punctuation.definition.block.ts
+                                                                  ^
+                                                                  source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts
+                                                                   ^
+                                                                   source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts string.regexp.ts punctuation.definition.string.begin.ts
+                                                                    ^^^
+                                                                    source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts string.regexp.ts
+                                                                       ^
+                                                                       source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts string.regexp.ts punctuation.definition.string.end.ts
+                                                                        ^
+                                                                        source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts keyword.operator.relational.ts
+>    </InfoTooltip>
+ ^^^^^^^^^^^^^^^^^^^
+ source.ts meta.var.expr.ts meta.objectliteral.ts
+>);
+ ^^^
+ source.ts meta.var.expr.ts meta.objectliteral.ts
+>
+ ^
+ source.ts meta.var.expr.ts meta.objectliteral.ts

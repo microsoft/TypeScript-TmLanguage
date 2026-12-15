@@ -1,0 +1,396 @@
+original file
+-----------------------------------
+class Thing { get size() { return 1; } run() {} }
+class Compact { constructor(){}run(){} }
+class Gap { get x(){}/* gap */value = 1; }
+class AdjacentCtor { get x(){}constructor(){} }
+class AdjacentField { get x() { return 1; } y = 2; }
+class CompactField { get x(){}y = 2; }
+class CompactNames { a(){}0(value: number){}"m2"(){}[k](){} }
+const after = 1;
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>class Thing { get size() { return 1; } run() {} }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+            ^
+            source.ts meta.class.ts
+             ^
+             source.ts meta.class.ts punctuation.definition.block.ts
+              ^
+              source.ts meta.class.ts
+               ^^^
+               source.ts meta.class.ts meta.method.declaration.ts storage.type.property.ts
+                  ^
+                  source.ts meta.class.ts meta.method.declaration.ts
+                   ^^^^
+                   source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                       ^
+                       source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                        ^
+                        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                            ^^^^^^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts
+                                  ^
+                                  source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                                   ^
+                                   source.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts
+                                    ^
+                                    source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts
+                                     ^
+                                     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                                      ^
+                                      source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                       ^
+                                       source.ts meta.class.ts
+                                        ^^^
+                                        source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                                           ^
+                                           source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                            ^
+                                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                             ^
+                                             source.ts meta.class.ts meta.method.declaration.ts
+                                              ^
+                                              source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                               ^
+                                               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                                ^
+                                                source.ts meta.class.ts
+                                                 ^
+                                                 source.ts meta.class.ts punctuation.definition.block.ts
+>class Compact { constructor(){}run(){} }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+              ^
+              source.ts meta.class.ts
+               ^
+               source.ts meta.class.ts punctuation.definition.block.ts
+                ^
+                source.ts meta.class.ts meta.method.declaration.ts
+                 ^^^^^^^^^^^
+                 source.ts meta.class.ts meta.method.declaration.ts storage.type.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                             ^
+                             source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                              ^
+                              source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                               ^
+                               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                ^^^
+                                source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                                   ^
+                                   source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                    ^
+                                    source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                     ^
+                                     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                      ^
+                                      source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                       ^
+                                       source.ts meta.class.ts
+                                        ^
+                                        source.ts meta.class.ts punctuation.definition.block.ts
+>class Gap { get x(){}/* gap */value = 1; }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+          ^
+          source.ts meta.class.ts
+           ^
+           source.ts meta.class.ts punctuation.definition.block.ts
+            ^
+            source.ts meta.class.ts
+             ^^^
+             source.ts meta.class.ts meta.method.declaration.ts storage.type.property.ts
+                ^
+                source.ts meta.class.ts meta.method.declaration.ts
+                 ^
+                 source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                  ^
+                  source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                   ^
+                   source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                    ^
+                    source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                     ^
+                     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                      ^^
+                      source.ts meta.class.ts comment.block.ts punctuation.definition.comment.ts
+                        ^^^^^
+                        source.ts meta.class.ts comment.block.ts
+                             ^^
+                             source.ts meta.class.ts comment.block.ts punctuation.definition.comment.ts
+                               ^^^^^
+                               source.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+                                    ^
+                                    source.ts meta.class.ts meta.field.declaration.ts
+                                     ^
+                                     source.ts meta.class.ts meta.field.declaration.ts keyword.operator.assignment.ts
+                                      ^
+                                      source.ts meta.class.ts meta.field.declaration.ts
+                                       ^
+                                       source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts
+                                        ^
+                                        source.ts meta.class.ts punctuation.terminator.statement.ts
+                                         ^
+                                         source.ts meta.class.ts
+                                          ^
+                                          source.ts meta.class.ts punctuation.definition.block.ts
+>class AdjacentCtor { get x(){}constructor(){} }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+                   ^
+                   source.ts meta.class.ts
+                    ^
+                    source.ts meta.class.ts punctuation.definition.block.ts
+                     ^
+                     source.ts meta.class.ts
+                      ^^^
+                      source.ts meta.class.ts meta.method.declaration.ts storage.type.property.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                             ^
+                             source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                              ^
+                              source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                               ^^^^^^^^^^^
+                               source.ts meta.class.ts meta.method.declaration.ts storage.type.ts
+                                          ^
+                                          source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                           ^
+                                           source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                            ^
+                                            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                             ^
+                                             source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                              ^
+                                              source.ts meta.class.ts
+                                               ^
+                                               source.ts meta.class.ts punctuation.definition.block.ts
+>class AdjacentField { get x() { return 1; } y = 2; }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+                    ^
+                    source.ts meta.class.ts
+                     ^
+                     source.ts meta.class.ts punctuation.definition.block.ts
+                      ^
+                      source.ts meta.class.ts
+                       ^^^
+                       source.ts meta.class.ts meta.method.declaration.ts storage.type.property.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                             ^
+                             source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                              ^
+                              source.ts meta.class.ts meta.method.declaration.ts
+                               ^
+                               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                ^
+                                source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                                 ^^^^^^
+                                 source.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts
+                                       ^
+                                       source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                                        ^
+                                        source.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts
+                                         ^
+                                         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts
+                                          ^
+                                          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                                           ^
+                                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                            ^
+                                            source.ts meta.class.ts
+                                             ^
+                                             source.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+                                              ^
+                                              source.ts meta.class.ts meta.field.declaration.ts
+                                               ^
+                                               source.ts meta.class.ts meta.field.declaration.ts keyword.operator.assignment.ts
+                                                ^
+                                                source.ts meta.class.ts meta.field.declaration.ts
+                                                 ^
+                                                 source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts
+                                                  ^
+                                                  source.ts meta.class.ts punctuation.terminator.statement.ts
+                                                   ^
+                                                   source.ts meta.class.ts
+                                                    ^
+                                                    source.ts meta.class.ts punctuation.definition.block.ts
+>class CompactField { get x(){}y = 2; }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+                   ^
+                   source.ts meta.class.ts
+                    ^
+                    source.ts meta.class.ts punctuation.definition.block.ts
+                     ^
+                     source.ts meta.class.ts
+                      ^^^
+                      source.ts meta.class.ts meta.method.declaration.ts storage.type.property.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                             ^
+                             source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                              ^
+                              source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                               ^
+                               source.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+                                ^
+                                source.ts meta.class.ts meta.field.declaration.ts
+                                 ^
+                                 source.ts meta.class.ts meta.field.declaration.ts keyword.operator.assignment.ts
+                                  ^
+                                  source.ts meta.class.ts meta.field.declaration.ts
+                                   ^
+                                   source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts
+                                    ^
+                                    source.ts meta.class.ts punctuation.terminator.statement.ts
+                                     ^
+                                     source.ts meta.class.ts
+                                      ^
+                                      source.ts meta.class.ts punctuation.definition.block.ts
+>class CompactNames { a(){}0(value: number){}"m2"(){}[k](){} }
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^^^^^^^^^^^^
+       source.ts meta.class.ts entity.name.type.class.ts
+                   ^
+                   source.ts meta.class.ts
+                    ^
+                    source.ts meta.class.ts punctuation.definition.block.ts
+                     ^
+                     source.ts meta.class.ts meta.method.declaration.ts
+                      ^
+                      source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+                       ^
+                       source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                        ^
+                        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts constant.numeric.decimal.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                             ^^^^^
+                             source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts
+                                  ^
+                                  source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts
+                                   ^
+                                   source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts
+                                    ^^^^^^
+                                    source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts
+                                          ^
+                                          source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                           ^
+                                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                            ^
+                                            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                             ^
+                                             source.ts meta.class.ts meta.method.declaration.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                              ^^
+                                              source.ts meta.class.ts meta.method.declaration.ts string.quoted.double.ts
+                                                ^
+                                                source.ts meta.class.ts meta.method.declaration.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                                 ^
+                                                 source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                                  ^
+                                                  source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                                   ^
+                                                   source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                                    ^
+                                                    source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                                     ^
+                                                     source.ts meta.class.ts meta.method.declaration.ts meta.array.literal.ts meta.brace.square.ts
+                                                      ^
+                                                      source.ts meta.class.ts meta.method.declaration.ts meta.array.literal.ts variable.other.readwrite.ts
+                                                       ^
+                                                       source.ts meta.class.ts meta.method.declaration.ts meta.array.literal.ts meta.brace.square.ts
+                                                        ^
+                                                        source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                                         ^
+                                                         source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                                          ^
+                                                          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                                           ^
+                                                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+                                                            ^
+                                                            source.ts meta.class.ts
+                                                             ^
+                                                             source.ts meta.class.ts punctuation.definition.block.ts
+>const after = 1;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+            ^
+            source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+             ^
+             source.ts meta.var.expr.ts keyword.operator.assignment.ts
+              ^
+              source.ts meta.var.expr.ts
+               ^
+               source.ts meta.var.expr.ts constant.numeric.decimal.ts
+                ^
+                source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts

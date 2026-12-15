@@ -1,0 +1,216 @@
+original file
+-----------------------------------
+/**
+ * @see [Some URL](https://google.com/)
+ * @see [Map](https://en.wikipedia.org/wiki/Map_(mathematics))
+ * @see [EscClose](https://example.test/a\)b)
+ * @see [EscOpen](https://example.test/a\(b)
+ * @see [Docs](../README.md)
+ * @see [Section](#section)
+ */
+/** @see [broken */
+const x = [a](b);
+function test() {}
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>/**
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+> * @see [Some URL](https://google.com/)
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^^^^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+                   ^
+                   source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+                    ^^^^^^^^^^^^^^^^^^^
+                    source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                                       ^
+                                       source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> * @see [Map](https://en.wikipedia.org/wiki/Map_(mathematics))
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+             ^
+             source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+              ^
+              source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                                                              ^
+                                                              source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> * @see [EscClose](https://example.test/a\)b)
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^^^^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+                   ^
+                   source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+                    source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                                             ^
+                                             source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> * @see [EscOpen](https://example.test/a\(b)
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^^^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+                 ^
+                 source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+                   source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                                            ^
+                                            source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> * @see [Docs](../README.md)
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+              ^
+              source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+               ^
+               source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+                ^^^^^^^^^^^^
+                source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                            ^
+                            source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> * @see [Section](#section)
+ ^^^
+ source.ts comment.block.documentation.ts
+    ^
+    source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+     ^^^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc
+        ^
+        source.ts comment.block.documentation.ts
+         ^
+         source.ts comment.block.documentation.ts punctuation.definition.bracket.square.begin.jsdoc
+          ^^^^^^^
+          source.ts comment.block.documentation.ts constant.other.description.jsdoc
+                 ^
+                 source.ts comment.block.documentation.ts punctuation.definition.bracket.square.end.jsdoc
+                  ^
+                  source.ts comment.block.documentation.ts punctuation.definition.bracket.round.begin.jsdoc
+                   ^^^^^^^^
+                   source.ts comment.block.documentation.ts variable.other.link.underline.jsdoc
+                           ^
+                           source.ts comment.block.documentation.ts punctuation.definition.bracket.round.end.jsdoc
+> */
+ ^
+ source.ts comment.block.documentation.ts
+  ^^
+  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>/** @see [broken */
+ ^^^
+ source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+    ^
+    source.ts comment.block.documentation.ts
+     ^
+     source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc
+      ^^^
+      source.ts comment.block.documentation.ts storage.type.class.jsdoc
+         ^
+         source.ts comment.block.documentation.ts
+          ^^^^^^^
+          source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                 ^
+                 source.ts comment.block.documentation.ts
+                  ^^
+                  source.ts comment.block.documentation.ts punctuation.definition.comment.ts
+>const x = [a](b);
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts meta.array.literal.ts
+           ^
+           source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+            ^
+            source.ts meta.var.expr.ts meta.array.literal.ts variable.other.readwrite.ts
+             ^
+             source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+              ^
+              source.ts meta.var.expr.ts meta.brace.round.ts
+               ^
+               source.ts meta.var.expr.ts variable.other.readwrite.ts
+                ^
+                source.ts meta.var.expr.ts meta.brace.round.ts
+                 ^
+                 source.ts punctuation.terminator.statement.ts
+>function test() {}
+ ^^^^^^^^
+ source.ts meta.function.ts storage.type.function.ts
+         ^
+         source.ts meta.function.ts
+          ^^^^
+          source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts
+              ^
+              source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+               ^
+               source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                ^
+                source.ts meta.function.ts
+                 ^
+                 source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts
+                  ^
+                  source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts

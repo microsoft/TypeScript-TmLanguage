@@ -9,10 +9,10 @@ fileTypes: [tsx]
 uuid: 805375ec-d614-41f5-8993-5843fe63ea82
 
 variables:
-  # because tsx cannot have cast expression, we can say <T extends starts the type parameter of arrow
+  # because tsx cannot have cast expression, we can say <T extends / <const T extends / <const T, starts the type parameter of arrow
   typeparamertStartOfArrow: |-
     (
-      [<]\s*{{identifier}}\s+extends\s*[^=>]                                                              # < typeparam extends
+      [<]\s*(?:(?:(?:const\s+)?{{identifier}}\s+extends\s++(?!/>)[^=>\s])|(?:const\s+{{identifier}}\s*,)) # < [const] typeparam extends | <const T,
     ) |
   #possiblyMultilineArrowExpressionBeforeEndOfLine: ({{typeParameters}})?\(
   possiblyMultilineArrow: ((<\s*$)|({{possiblyMultilineArrowWithoutTypeParameters}}))  # during lookup treat ( followed by line end as arrow
@@ -80,7 +80,7 @@ repository:
     begin: |-
       (?x)
         {{jsxLookBehindInExpression}}
-        (?!<\s*[_$[:alpha:]][_$[:alnum:]]*((\s+extends\s+[^=>])|,)) # look ahead is not type parameter of arrow
+        (?!<\s*(?:(?:(?:const\s+)?[_$[:alpha:]][_$[:alnum:]]*\s+extends\s++(?!/>)[^=>\s])|(?:(?:const\s+)?[_$[:alpha:]][_$[:alnum:]]*\s*,))) # look ahead is not type parameter of arrow
         {{jsxTagStartLookahead}}
     end: (?!{{jsxTagStart}})
     patterns:

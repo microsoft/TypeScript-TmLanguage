@@ -1,0 +1,456 @@
+original file
+-----------------------------------
+import defer * as ns from "./a.js";
+import /* note */ defer * as nsComment from "./a.js";
+import source mod from "./a.wasm";
+import source /* c */ modC from "./c.wasm";
+import sourceMap from "source-map";
+import defer from "./defer.js";
+import source from "./source.js";
+import defer
+    * as ns2 from "./a.js";
+import defer * as ns3
+    from "./a.js";
+import defer/*c*/from "./defer.js";
+import defer
+from "./defer2.js";
+import * as
+    defer
+from "./defer3.js";
+import source
+    mod2 from "./a.wasm";
+import
+    defer * as nsCont from "./a.js";
+import
+    source modCont from "./a.wasm";
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>import defer * as ns from "./a.js";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts keyword.control.defer.ts
+             ^
+             source.ts meta.import.ts
+              ^
+              source.ts meta.import.ts constant.language.import-export-all.ts
+               ^
+               source.ts meta.import.ts
+                ^^
+                source.ts meta.import.ts keyword.control.as.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^^
+                   source.ts meta.import.ts variable.other.readwrite.alias.ts
+                     ^
+                     source.ts meta.import.ts
+                      ^^^^
+                      source.ts meta.import.ts keyword.control.from.ts
+                          ^
+                          source.ts meta.import.ts
+                           ^
+                           source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                            ^^^^^^
+                            source.ts meta.import.ts string.quoted.double.ts
+                                  ^
+                                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                   ^
+                                   source.ts punctuation.terminator.statement.ts
+>import /* note */ defer * as nsComment from "./a.js";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^
+        source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+          ^^^^^^
+          source.ts meta.import.ts comment.block.ts
+                ^^
+                source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^^^^^
+                   source.ts meta.import.ts keyword.control.defer.ts
+                        ^
+                        source.ts meta.import.ts
+                         ^
+                         source.ts meta.import.ts constant.language.import-export-all.ts
+                          ^
+                          source.ts meta.import.ts
+                           ^^
+                           source.ts meta.import.ts keyword.control.as.ts
+                             ^
+                             source.ts meta.import.ts
+                              ^^^^^^^^^
+                              source.ts meta.import.ts variable.other.readwrite.alias.ts
+                                       ^
+                                       source.ts meta.import.ts
+                                        ^^^^
+                                        source.ts meta.import.ts keyword.control.from.ts
+                                            ^
+                                            source.ts meta.import.ts
+                                             ^
+                                             source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                              ^^^^^^
+                                              source.ts meta.import.ts string.quoted.double.ts
+                                                    ^
+                                                    source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                                     ^
+                                                     source.ts punctuation.terminator.statement.ts
+>import source mod from "./a.wasm";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^^
+        source.ts meta.import.ts keyword.control.source.ts
+              ^
+              source.ts meta.import.ts
+               ^^^
+               source.ts meta.import.ts variable.other.readwrite.alias.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^^^^
+                   source.ts meta.import.ts keyword.control.from.ts
+                       ^
+                       source.ts meta.import.ts
+                        ^
+                        source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                         ^^^^^^^^
+                         source.ts meta.import.ts string.quoted.double.ts
+                                 ^
+                                 source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                  ^
+                                  source.ts punctuation.terminator.statement.ts
+>import source /* c */ modC from "./c.wasm";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^^
+        source.ts meta.import.ts keyword.control.source.ts
+              ^
+              source.ts meta.import.ts
+               ^^
+               source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+                 ^^^
+                 source.ts meta.import.ts comment.block.ts
+                    ^^
+                    source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+                      ^
+                      source.ts meta.import.ts
+                       ^^^^
+                       source.ts meta.import.ts variable.other.readwrite.alias.ts
+                           ^
+                           source.ts meta.import.ts
+                            ^^^^
+                            source.ts meta.import.ts keyword.control.from.ts
+                                ^
+                                source.ts meta.import.ts
+                                 ^
+                                 source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                                  ^^^^^^^^
+                                  source.ts meta.import.ts string.quoted.double.ts
+                                          ^
+                                          source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                           ^
+                                           source.ts punctuation.terminator.statement.ts
+>import sourceMap from "source-map";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+                 ^
+                 source.ts meta.import.ts
+                  ^^^^
+                  source.ts meta.import.ts keyword.control.from.ts
+                      ^
+                      source.ts meta.import.ts
+                       ^
+                       source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                        ^^^^^^^^^^
+                        source.ts meta.import.ts string.quoted.double.ts
+                                  ^
+                                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                   ^
+                                   source.ts punctuation.terminator.statement.ts
+>import defer from "./defer.js";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+             ^
+             source.ts meta.import.ts
+              ^^^^
+              source.ts meta.import.ts keyword.control.from.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^
+                   source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                    ^^^^^^^^^^
+                    source.ts meta.import.ts string.quoted.double.ts
+                              ^
+                              source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                               ^
+                               source.ts punctuation.terminator.statement.ts
+>import source from "./source.js";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+              ^
+              source.ts meta.import.ts
+               ^^^^
+               source.ts meta.import.ts keyword.control.from.ts
+                   ^
+                   source.ts meta.import.ts
+                    ^
+                    source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                     ^^^^^^^^^^^
+                     source.ts meta.import.ts string.quoted.double.ts
+                                ^
+                                source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                 ^
+                                 source.ts punctuation.terminator.statement.ts
+>import defer
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+>    * as ns2 from "./a.js";
+ ^^^^
+ source.ts meta.import.ts
+     ^
+     source.ts meta.import.ts constant.language.import-export-all.ts
+      ^
+      source.ts meta.import.ts
+       ^^
+       source.ts meta.import.ts keyword.control.as.ts
+         ^
+         source.ts meta.import.ts
+          ^^^
+          source.ts meta.import.ts variable.other.readwrite.alias.ts
+             ^
+             source.ts meta.import.ts
+              ^^^^
+              source.ts meta.import.ts keyword.control.from.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^
+                   source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                    ^^^^^^
+                    source.ts meta.import.ts string.quoted.double.ts
+                          ^
+                          source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                           ^
+                           source.ts punctuation.terminator.statement.ts
+>import defer * as ns3
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts keyword.control.defer.ts
+             ^
+             source.ts meta.import.ts
+              ^
+              source.ts meta.import.ts constant.language.import-export-all.ts
+               ^
+               source.ts meta.import.ts
+                ^^
+                source.ts meta.import.ts keyword.control.as.ts
+                  ^
+                  source.ts meta.import.ts
+                   ^^^
+                   source.ts meta.import.ts variable.other.readwrite.alias.ts
+>    from "./a.js";
+ ^^^^
+ source.ts meta.import.ts
+     ^^^^
+     source.ts meta.import.ts keyword.control.from.ts
+         ^
+         source.ts meta.import.ts
+          ^
+          source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+           ^^^^^^
+           source.ts meta.import.ts string.quoted.double.ts
+                 ^
+                 source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                  ^
+                  source.ts punctuation.terminator.statement.ts
+>import defer/*c*/from "./defer.js";
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+             ^^
+             source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+               ^
+               source.ts meta.import.ts comment.block.ts
+                ^^
+                source.ts meta.import.ts comment.block.ts punctuation.definition.comment.ts
+                  ^^^^
+                  source.ts meta.import.ts keyword.control.from.ts
+                      ^
+                      source.ts meta.import.ts
+                       ^
+                       source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                        ^^^^^^^^^^
+                        source.ts meta.import.ts string.quoted.double.ts
+                                  ^
+                                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                   ^
+                                   source.ts punctuation.terminator.statement.ts
+>import defer
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+>from "./defer2.js";
+ ^^^^
+ source.ts meta.import.ts keyword.control.from.ts
+     ^
+     source.ts meta.import.ts
+      ^
+      source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+       ^^^^^^^^^^^
+       source.ts meta.import.ts string.quoted.double.ts
+                  ^
+                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                   ^
+                   source.ts punctuation.terminator.statement.ts
+>import * as
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^
+        source.ts meta.import.ts constant.language.import-export-all.ts
+         ^
+         source.ts meta.import.ts
+          ^^
+          source.ts meta.import.ts variable.other.readwrite.alias.ts
+>    defer
+ ^^^^
+ source.ts meta.import.ts
+     ^^^^^
+     source.ts meta.import.ts variable.other.readwrite.alias.ts
+>from "./defer3.js";
+ ^^^^
+ source.ts meta.import.ts keyword.control.from.ts
+     ^
+     source.ts meta.import.ts
+      ^
+      source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+       ^^^^^^^^^^^
+       source.ts meta.import.ts string.quoted.double.ts
+                  ^
+                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                   ^
+                   source.ts punctuation.terminator.statement.ts
+>import source
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+       ^
+       source.ts meta.import.ts
+        ^^^^^^
+        source.ts meta.import.ts variable.other.readwrite.alias.ts
+>    mod2 from "./a.wasm";
+ ^^^^
+ source.ts meta.import.ts
+     ^^^^
+     source.ts meta.import.ts variable.other.readwrite.alias.ts
+         ^
+         source.ts meta.import.ts
+          ^^^^
+          source.ts meta.import.ts keyword.control.from.ts
+              ^
+              source.ts meta.import.ts
+               ^
+               source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                ^^^^^^^^
+                source.ts meta.import.ts string.quoted.double.ts
+                        ^
+                        source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                         ^
+                         source.ts punctuation.terminator.statement.ts
+>import
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+>    defer * as nsCont from "./a.js";
+ ^^^^
+ source.ts meta.import.ts
+     ^^^^^
+     source.ts meta.import.ts keyword.control.defer.ts
+          ^
+          source.ts meta.import.ts
+           ^
+           source.ts meta.import.ts constant.language.import-export-all.ts
+            ^
+            source.ts meta.import.ts
+             ^^
+             source.ts meta.import.ts keyword.control.as.ts
+               ^
+               source.ts meta.import.ts
+                ^^^^^^
+                source.ts meta.import.ts variable.other.readwrite.alias.ts
+                      ^
+                      source.ts meta.import.ts
+                       ^^^^
+                       source.ts meta.import.ts keyword.control.from.ts
+                           ^
+                           source.ts meta.import.ts
+                            ^
+                            source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                             ^^^^^^
+                             source.ts meta.import.ts string.quoted.double.ts
+                                   ^
+                                   source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                    ^
+                                    source.ts punctuation.terminator.statement.ts
+>import
+ ^^^^^^
+ source.ts meta.import.ts keyword.control.import.ts
+>    source modCont from "./a.wasm";
+ ^^^^
+ source.ts meta.import.ts
+     ^^^^^^
+     source.ts meta.import.ts keyword.control.source.ts
+           ^
+           source.ts meta.import.ts
+            ^^^^^^^
+            source.ts meta.import.ts variable.other.readwrite.alias.ts
+                   ^
+                   source.ts meta.import.ts
+                    ^^^^
+                    source.ts meta.import.ts keyword.control.from.ts
+                        ^
+                        source.ts meta.import.ts
+                         ^
+                         source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                          ^^^^^^^^
+                          source.ts meta.import.ts string.quoted.double.ts
+                                  ^
+                                  source.ts meta.import.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                   ^
+                                   source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
