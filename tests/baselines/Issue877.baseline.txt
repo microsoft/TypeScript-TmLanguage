@@ -54,16 +54,18 @@ Grammar: TypeScript.tmLanguage
                source.ts meta.interface.ts comment.block.documentation.ts
                 ^
                 source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
-                 ^^^^^^^^^^^^^^
-                 source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                 ^
+                 source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc punctuation.definition.inline.tag.jsdoc
+                  ^^^^
+                  source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
+                      ^
+                      source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                       ^^^^^^^^
+                       source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.description.jsdoc
                                ^
                                source.ts meta.interface.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
-                                ^
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                 source.ts meta.interface.ts comment.block.documentation.ts
-                                 ^^^^^^^^^^^^^^
-                                 source.ts meta.interface.ts comment.block.documentation.ts
-                                               ^^^^^^^^^^^^^^^^
-                                               source.ts meta.interface.ts comment.block.documentation.ts
 >     */
  ^^^^^
  source.ts meta.interface.ts comment.block.documentation.ts
@@ -110,8 +112,14 @@ Grammar: TypeScript.tmLanguage
           source.ts comment.block.documentation.ts
            ^
            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc
-            ^^^^^^^^^^^^^^^
-            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+            ^
+            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc punctuation.definition.inline.tag.jsdoc
+             ^^^^
+             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
+                 ^
+                 source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
+                  ^^^^^^^^^
+                  source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.link.underline.jsdoc
                            ^^
                            source.ts comment.block.documentation.ts punctuation.definition.comment.ts
 >const afterLink = true;
@@ -144,10 +152,8 @@ Grammar: TypeScript.tmLanguage
        source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
            ^
            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
-            ^^^^^^^^^
+            ^^^^^^^^^^
             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.link.underline.jsdoc
-                     ^
-                     source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
                       ^^
                       source.ts comment.block.documentation.ts punctuation.definition.comment.ts
 >const afterStarStar = true;
@@ -180,10 +186,8 @@ Grammar: TypeScript.tmLanguage
        source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc storage.type.class.jsdoc
            ^
            source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
-            ^^^^^^^^^^^^^^^^^^^^
+            ^^^^^^^^^^^^^^^^^^^^^
             source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc variable.other.link.underline.jsdoc
-                                ^
-                                source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc
                                  ^
                                  source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc
                                   ^^^^^^^^^^^^^^^

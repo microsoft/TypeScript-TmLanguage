@@ -3399,7 +3399,7 @@ repository:
           |namespace|private|protected|returns?|satisfies|suppress|this|throws|type
           |yields?)
         )
-        \s+(?={)
+        \s+(?=\{(?!@))
       beginCaptures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
@@ -3538,7 +3538,7 @@ repository:
       endCaptures:
         '0': { name: punctuation.definition.bracket.curly.end.jsdoc }
       patterns:
-      - match: \G((?=https?://)(?:[^|}\s*]|\*[/])+)(\|)?
+      - match: \G((?=https?://)(?:[^|}\s*]|\*(?!/))+)(\|)?
         captures:
           '1': { name: variable.other.link.underline.jsdoc }
           '2': { name: punctuation.separator.pipe.jsdoc }

@@ -10351,7 +10351,7 @@
   |namespace|private|protected|returns?|satisfies|suppress|this|throws|type
   |yields?)
 )
-\s+(?={)</string>
+\s+(?=\{(?!@))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -10690,7 +10690,7 @@
             <array>
               <dict>
                 <key>match</key>
-                <string>\G((?=https?://)(?:[^|}\s*]|\*[/])+)(\|)?</string>
+                <string>\G((?=https?://)(?:[^|}\s*]|\*(?!/))+)(\|)?</string>
                 <key>captures</key>
                 <dict>
                   <key>1</key>
