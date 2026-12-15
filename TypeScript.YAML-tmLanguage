@@ -3061,7 +3061,7 @@ repository:
         '1': {name: punctuation.definition.character-class.regexp }
       patterns:
       - name: constant.other.character-class.range.regexp
-        match: (?:.|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))\-(?:[^\]\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))
+        match: (?:[^\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))\-(?:[^\]\\]|(\\(?:[0-7]{3}|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}))|(\\c[A-Za-z])|(\\.))
         captures:
           '1': { name: constant.character.numeric.regexp }
           '2': { name: constant.character.control.regexp }
