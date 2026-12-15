@@ -3718,7 +3718,7 @@
         <key>name</key>
         <string>meta.import.ts</string>
         <key>begin</key>
-        <string>(?&lt;![_$[:alnum:]])(?:(?&lt;=\.\.\.)|(?&lt;!\.))(?:(\bexport)\s+)?(?:(\bdeclare)\s+)?\b(import)(?:\s+(type)(?!\s+from))?(?!\s*[:\(])(?![_$[:alnum:]])(?:(?=\.\.\.)|(?!\.))</string>
+        <string>(?&lt;![_$[:alnum:]])(?:(?&lt;=\.\.\.)|(?&lt;!\.))(?:(\bexport)\s+)?(?:(\bdeclare)\s+)?\b(import)(?:\s+(type)(?!\s*(?:\/\*([^\*]|(\*[^\/]))*\*\/\s*)*(?:from\b|,|=)))?(?!\s*[:\(])(?![_$[:alnum:]])(?:(?=\.\.\.)|(?!\.))</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -3762,7 +3762,7 @@
             <key>begin</key>
             <string>(?&lt;=^import|[^\._$[:alnum:]]import)(?!\s*["'])</string>
             <key>end</key>
-            <string>\bfrom\b</string>
+            <string>\bfrom\b|(?=;)</string>
             <key>endCaptures</key>
             <dict>
               <key>0</key>
@@ -3773,6 +3773,33 @@
             </dict>
             <key>patterns</key>
             <array>
+              <dict>
+                <key>match</key>
+                <string>(?:(?&lt;=^import|[^\._$[:alnum:]]import|\*\/)\s*(?:(defer)(?=\s*(?:\/\*(?:[^\*]|\*(?!\/))*\*\/\s*)*\*)|(source)(?:(?=\s+(?:\/\*(?:[^\*]|\*(?!\/))*\*\/\s*)*(?!from\b)[_$[:alpha:]])|(?=\/\*(?:[^\*]|\*(?!\/))*\*\/\s*(?!from\b)[_$[:alpha:]])))|^[ \t]*(?:(defer)(?=\s*(?:\/\*(?:[^\*]|\*(?!\/))*\*\/\s*)*\*)|(source)(?=\s+(?:\/\*(?:[^\*]|\*(?!\/))*\*\/\s*)*(?!from\b)[_$[:alpha:]][_$[:alnum:]]*\s+from\b)))</string>
+                <key>captures</key>
+                <dict>
+                  <key>1</key>
+                  <dict>
+                    <key>name</key>
+                    <string>keyword.control.defer.ts</string>
+                  </dict>
+                  <key>2</key>
+                  <dict>
+                    <key>name</key>
+                    <string>keyword.control.source.ts</string>
+                  </dict>
+                  <key>3</key>
+                  <dict>
+                    <key>name</key>
+                    <string>keyword.control.defer.ts</string>
+                  </dict>
+                  <key>4</key>
+                  <dict>
+                    <key>name</key>
+                    <string>keyword.control.source.ts</string>
+                  </dict>
+                </dict>
+              </dict>
               <dict>
                 <key>include</key>
                 <string>#import-export-declaration</string>
