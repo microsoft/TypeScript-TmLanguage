@@ -37,58 +37,60 @@ Grammar: TypeScript.tmLanguage
                        source.ts meta.interface.ts punctuation.definition.block.ts
 >    func<T = Lowercase<"StringLiteral">>(): T;
  ^^^^
- source.ts meta.interface.ts
+ source.ts meta.interface.ts meta.method.declaration.ts
      ^^^^
-     source.ts meta.interface.ts variable.other.readwrite.ts
+     source.ts meta.interface.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
          ^
-         source.ts meta.interface.ts keyword.operator.relational.ts
+         source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
           ^
-          source.ts meta.interface.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+          source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts entity.name.type.ts
            ^
-           source.ts meta.interface.ts meta.field.declaration.ts
+           source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts
             ^
-            source.ts meta.interface.ts meta.field.declaration.ts keyword.operator.assignment.ts
+            source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts keyword.operator.assignment.ts
              ^
-             source.ts meta.interface.ts meta.field.declaration.ts
+             source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts
               ^^^^^^^^^
-              source.ts meta.interface.ts meta.field.declaration.ts variable.other.readwrite.ts
+              source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts entity.name.type.ts
                        ^
-                       source.ts meta.interface.ts meta.field.declaration.ts keyword.operator.relational.ts
+                       source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
                         ^
-                        source.ts meta.interface.ts meta.field.declaration.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                        source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts meta.type.parameters.ts string.quoted.double.ts punctuation.definition.string.begin.ts
                          ^^^^^^^^^^^^^
-                         source.ts meta.interface.ts meta.field.declaration.ts string.quoted.double.ts
+                         source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts meta.type.parameters.ts string.quoted.double.ts
                                       ^
-                                      source.ts meta.interface.ts meta.field.declaration.ts string.quoted.double.ts punctuation.definition.string.end.ts
-                                       ^^
-                                       source.ts meta.interface.ts meta.field.declaration.ts keyword.operator.bitwise.shift.ts
+                                      source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts meta.type.parameters.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                                       ^
+                                       source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                        ^
+                                        source.ts meta.interface.ts meta.method.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
                                          ^
-                                         source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+                                         source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
                                           ^
-                                          source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+                                          source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
                                            ^
-                                           source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts keyword.operator.type.annotation.ts
+                                           source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts keyword.operator.type.annotation.ts
                                             ^
-                                            source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts
+                                            source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts
                                              ^
-                                             source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts entity.name.type.ts
-                                              ^^
-                                              source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts
+                                             source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts entity.name.type.ts
+                                              ^
+                                              source.ts meta.interface.ts punctuation.terminator.statement.ts
 >}
- ^^
- source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts
+ ^
+ source.ts meta.interface.ts punctuation.definition.block.ts
 >
  ^
- source.ts meta.interface.ts meta.field.declaration.ts meta.arrow.ts meta.return.type.arrow.ts
+ source.ts
 >let var2;
  ^^^
- source.ts meta.interface.ts variable.other.readwrite.ts
+ source.ts meta.var.expr.ts storage.type.ts
     ^
-    source.ts meta.interface.ts meta.field.declaration.ts
+    source.ts meta.var.expr.ts
      ^^^^
-     source.ts meta.interface.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts
+     source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
          ^
-         source.ts meta.interface.ts punctuation.terminator.statement.ts
+         source.ts punctuation.terminator.statement.ts
 >
  ^
- source.ts meta.interface.ts
+ source.ts
