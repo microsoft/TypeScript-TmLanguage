@@ -3353,6 +3353,15 @@ repository:
       endCaptures:
         '0': { name: variable.other.jsdoc }
         '1': { name: punctuation.definition.string.end.jsdoc }
+    # @default { ... } object/JSON value
+    - contentName: variable.other.jsdoc
+      begin: ((@)default(?:value)?)\s+(?=\{(?!@))
+      beginCaptures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+      end: (?<=\})|(?=$|\*/|@)
+      patterns:
+      - include: '#jsdoc-default-brackets'
     # Tags followed by an arbitrary value
     # -  @<tag> value
     - match: ((@)(?:default(?:value)?|license|tutorial|variation|version))\s+([^\s*]+)
@@ -3391,6 +3400,26 @@ repository:
       captures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
+
+  jsdoc-default-brackets:
+  # Balanced brackets for @default object values, skipping quoted strings and recovering at */ or next tag
+    patterns:
+    - begin: '"'
+      end: '"|(?=$|\*/)'
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+    - begin: "'"
+      end: "'|(?=$|\\*/)"
+      patterns:
+      - include: '#jsdoc-string-character-escape'
+    - begin: '\{'
+      end: '\}|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)'
+      patterns:
+      - include: '#jsdoc-default-brackets'
+    - begin: '\['
+      end: '\]|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)'
+      patterns:
+      - include: '#jsdoc-default-brackets'
 
   brackets:
   # Balanced brackets (square or curly)

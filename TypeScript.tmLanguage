@@ -10024,6 +10024,34 @@
             </dict>
           </dict>
           <dict>
+            <key>contentName</key>
+            <string>variable.other.jsdoc</string>
+            <key>begin</key>
+            <string>((@)default(?:value)?)\s+(?=\{(?!@))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>storage.type.class.jsdoc</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.block.tag.jsdoc</string>
+              </dict>
+            </dict>
+            <key>end</key>
+            <string>(?&lt;=\})|(?=$|\*/|@)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#jsdoc-default-brackets</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
             <key>match</key>
             <string>((@)(?:default(?:value)?|license|tutorial|variation|version))\s+([^\s*]+)</string>
             <key>captures</key>
@@ -10079,6 +10107,64 @@
                 <string>punctuation.definition.block.tag.jsdoc</string>
               </dict>
             </dict>
+          </dict>
+        </array>
+      </dict>
+      <key>jsdoc-default-brackets</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>"</string>
+            <key>end</key>
+            <string>"|(?=$|\*/)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#jsdoc-string-character-escape</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>'</string>
+            <key>end</key>
+            <string>'|(?=$|\*/)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#jsdoc-string-character-escape</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>\{</string>
+            <key>end</key>
+            <string>\}|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#jsdoc-default-brackets</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>\[</string>
+            <key>end</key>
+            <string>\]|(?=\*/)|(?=@)|(?=^[ \t]*+(?:\*(?!\/))?[ \t]*+@)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#jsdoc-default-brackets</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
