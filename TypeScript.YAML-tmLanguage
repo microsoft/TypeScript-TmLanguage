@@ -80,7 +80,7 @@ variables:
   jsdocQuotedStrings: (?<!\\)(\'(?:[^\'\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*\')|(?<!\\)(\"(?:[^\"\\*\n]|\\(?:[^*\n]|\*(?!/))|\*(?!/))*\")
   possiblyMultilineTypeArgument: (<\s*[\{\[\(]\s*$)
   functionCallLookup: \s*(?:(\?\.\s*)|(\!))?(({{typeArguments}}\s*)?\()
-  functionCallNamedTarget: (({{identifier}})(\s*{{propertyAccessPreIdentifier}}({{propertyIdentifier}}))*)|({{propertyAccessPreIdentifier}}{{propertyIdentifier}})
+  functionCallNamedTarget: (((?<![_$[:alnum:]]){{identifier}})(\s*{{propertyAccessPreIdentifier}}({{propertyIdentifier}}))*)|({{propertyAccessPreIdentifier}}{{propertyIdentifier}})
   functionCallTarget: (({{functionCallNamedTarget}})|(?<=[\)]))
   possiblyMultilineCallWithTypeArguments: \s*(?:(\?\.\s*)|(\!))?{{possiblyMultilineTypeArgument}}
   possiblyType: \s*([^<>\(\)\{\}]|\<([^<>]|\<([^<>]|\<[^<>]+\>)+\>)+\>|\([^\(\)]+\)|\{[^\{\}]+\})+
@@ -363,7 +363,7 @@ repository:
     patterns:
     - name: meta.var-single-variable.expr.ts
       begin: |-
-        (?x)({{identifier}})(\!)?(?={{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{identifier}})(\!)?(?={{functionLikeAssignmentOrType}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts entity.name.function.ts }
         '2': { name: keyword.operator.definiteassignment.ts }
@@ -391,7 +391,7 @@ repository:
     patterns:
     - name: meta.var-single-variable.expr.ts
       begin: |-
-        (?x)({{identifier}})(?={{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{identifier}})(?={{functionLikeAssignmentOrType}})
       beginCaptures:
         '1': { name: meta.definition.variable.ts variable.other.constant.ts entity.name.function.ts }
       end: (?=$|^|[;,=}]|({{startOfIdentifier}}(of|in)(?=\s|[\[\{"'`(]))|({{endOfStatement}}))
@@ -718,7 +718,7 @@ repository:
     # function assignment |
     # typeannotation is fn type: < | () | (... | (param: | (param, | (param? | (param= | (param) =>
     - match: |-
-        (?x)({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
+        (?x)(?<![_$[:alnum:]])({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
       captures:
         '1': { name: meta.definition.property.ts entity.name.function.ts }
         '2': { name: keyword.operator.optional.ts }
@@ -911,7 +911,7 @@ repository:
     patterns:
     # arrow with single parameter without parenthesis
     - name: meta.arrow.ts
-      match: (?:{{startOfIdentifier}}(\basync)\s+)?({{identifier}})\s*(?==>)
+      match: (?:{{startOfIdentifier}}(\basync)\s+)?(?<![_$[:alnum:]])({{identifier}})\s*(?==>)
       captures:
         '1': { name: storage.modifier.async.ts }
         '2': { name: variable.parameter.ts }
@@ -1626,12 +1626,12 @@ repository:
         '1': { name: constant.numeric.decimal.ts }
     - name: meta.object.member.ts
       match: |-
-        (?x)(?:({{identifier}})\s*(?=({{inlineComment}}\s*)*:(\s*{{inlineComment}})*{{functionOrArrowLookup}}))
+        (?x)(?<![_$[:alnum:]])(?:({{identifier}})\s*(?=({{inlineComment}}\s*)*:(\s*{{inlineComment}})*{{functionOrArrowLookup}}))
       captures:
         '0': { name: meta.object-literal.key.ts }
         '1': { name: entity.name.function.ts }
     - name: meta.object.member.ts
-      match: (?:{{identifier}})\s*(?=({{inlineComment}}\s*)*:)
+      match: (?<![_$[:alnum:]])(?:{{identifier}})\s*(?=({{inlineComment}}\s*)*:)
       captures:
         '0': { name: meta.object-literal.key.ts }
     - name: meta.object.member.ts
@@ -1642,7 +1642,7 @@ repository:
       patterns:
       - include: '#expression'
     - name: meta.object.member.ts
-      match: ({{identifier}})\s*(?=,|\}|$|\/\/|\/\*)
+      match: (?<![_$[:alnum:]])({{identifier}})\s*(?=,|\}|$|\/\/|\/\*)
       captures:
         '1': { name: variable.other.readwrite.ts }
     - name: meta.object.member.ts
@@ -2381,7 +2381,7 @@ repository:
     - include: '#object-identifiers'
     # function and method assignment
     - match: |-
-        (?x)(?:{{propertyAccess}}\s*)?({{identifier}})(?=\s*={{functionOrArrowLookup}})
+        (?x)(?:{{propertyAccess}}\s*|(?<![_$[:alnum:]]))({{identifier}})(?=\s*={{functionOrArrowLookup}})
       captures:
         '1': { name: punctuation.accessor.ts }
         '2': { name: punctuation.accessor.optional.ts }
@@ -2409,7 +2409,7 @@ repository:
     patterns:
     # class
     - name: support.class.ts
-      match: ({{identifier}})(?=\s*{{propertyAccessPreIdentifier}}prototype\b(?!\$))
+      match: (?<![_$[:alnum:]])({{identifier}})(?=\s*{{propertyAccessPreIdentifier}}prototype\b(?!\$))
     # object properties
     - match: |-
         (?x){{propertyAccess}}\s*(?:
@@ -2423,7 +2423,7 @@ repository:
         '4': { name: variable.other.object.property.ts }
     # objects
     - match: |-
-        (?x)(?:
+        (?x)(?<![_$[:alnum:]])(?:
           ({{constantIdentifier}}) |
           ({{identifier}})
         )(?=\s*{{propertyAccessPreIdentifier}}{{propertyIdentifier}})
@@ -2895,7 +2895,7 @@ repository:
     - include: '#template-raw'
     - include: '#template-call'
     - contentName: string.template.ts
-      begin: '({{identifier}})?(`)'
+      begin: '((?<![_$[:alnum:]]){{identifier}})?(`)'
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
         '2': { name: string.template.ts punctuation.definition.string.template.begin.ts }
@@ -2927,17 +2927,17 @@ repository:
 
   template-call:
     patterns:
-    - begin: (?=(({{identifier}}\s*{{propertyAccessPreIdentifier}})*|({{propertyAccessPreIdentifier}})?)({{identifier}})({{typeArguments}}\s*)?`)
+    - begin: (?=((?<![_$[:alnum:]])({{identifier}}\s*{{propertyAccessPreIdentifier}})*({{identifier}})|({{propertyAccessPreIdentifier}})({{identifier}}))({{typeArguments}}\s*)?`)
       end: (?=`)
       patterns:
-      - begin: (?=(({{identifier}}\s*{{propertyAccessPreIdentifier}})*|({{propertyAccessPreIdentifier}})?)({{identifier}}))
+      - begin: (?=((?<![_$[:alnum:]])({{identifier}}\s*{{propertyAccessPreIdentifier}})*({{identifier}})|({{propertyAccessPreIdentifier}})({{identifier}})))
         end: (?=({{typeArguments}}\s*)?`)
         patterns:
         - include: '#support-function-call-identifiers'
         - name: entity.name.function.tagged-template.ts
           match: ({{identifier}})
       - include: '#type-arguments'
-    - begin: ({{identifier}})?\s*(?=({{typeArguments}}\s*)`)
+    - begin: ((?<![_$[:alnum:]]){{identifier}})?\s*(?=({{typeArguments}}\s*)`)
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
       end: (?=`)
@@ -2966,7 +2966,7 @@ repository:
     patterns:
     - include: '#template-call'
     - contentName: string.template.ts
-      begin: '({{identifier}})?(`)'
+      begin: '((?<![_$[:alnum:]]){{identifier}})?(`)'
       beginCaptures:
         '1': { name: entity.name.function.tagged-template.ts }
         '2': { name: string.template.ts punctuation.definition.string.template.begin.ts }
