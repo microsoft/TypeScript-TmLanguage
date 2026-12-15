@@ -665,11 +665,48 @@ repository:
     - include: '#punctuation-comma'
 
   field-declaration:
-    name: meta.field.declaration.ts
-    begin: (?x)(?<!\()(?:{{startOfIdentifier}}(readonly)\s+)?(?=\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
-    beginCaptures:
-      '1': { name: storage.modifier.ts }
-    end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+    patterns:
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<!\()(?<!\})(?:{{startOfIdentifier}}(readonly)\s+)?(?:(?<!\s)(?=\s*(?<![_$[:alnum:]]){{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))|(?<![_$[:alnum:]])(?={{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$)))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyIdentifier}})(?:(\?)|(\!))?(?=\s*{{functionLikeAssignmentOrType}})
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: meta.definition.property.ts entity.name.function.ts }
+        '3': { name: keyword.operator.optional.ts }
+        '4': { name: keyword.operator.definiteassignment.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyIdentifier}})(?=\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: meta.definition.property.ts variable.object.property.ts }
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+    - name: meta.field.declaration.ts
+      begin: (?x)(?<=\})(?:(readonly)\s+)?({{propertyNameWithPrivate}})(?=\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|\}|$))
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2':
+          patterns:
+          - include: '#string'
+          - include: '#array-literal'
+          - include: '#numeric-literal'
+          - name: meta.definition.property.ts variable.object.property.ts
+            match: '{{propertyIdentifier}}'
+      end: (?x)(?=\}|;|,|$|(^(?!\s*{{propertyNameWithPrivate}}\s*(?:(?:(\?)|(\!))\s*)?(=|:|;|,|$))))|(?<=\})
+      patterns:
+      - include: '#field-declaration-body'
+
+  field-declaration-body:
     patterns:
     - include: '#variable-initializer'
     - include: '#type-annotation'
@@ -771,7 +808,7 @@ repository:
       - include: '#function-body'
     # new or call signature
     - name: meta.method.declaration.ts
-      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:(?:\s*\b(new)\b(?!:){{endOfIdentifier}})|(?:(\*)\s*)?)(?=\s*({{typeParameters}})?[\(])'
+      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:(?:(?:(?<!\s)\s*)?\b(new)\b(?!:){{endOfIdentifier}})|(?:(\*)\s*)?)(?:(?<!\s)(?=\s*({{typeParameters}})?[\(])|(?=(?:{{typeParameters}})?[\(]))'
       beginCaptures:
         '1': { name: storage.modifier.ts } # captures keyword (override)
         '2': { name: storage.modifier.ts } # captures keyword (public or private or protected)
@@ -785,7 +822,7 @@ repository:
       - include: '#function-body'
     # method, accessor
     - name: meta.method.declaration.ts
-      begin: '(?x){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?=\s*({{propertyName}}\s*(\??))\s*({{typeParameters}})?[\(])'
+      begin: '(?x)(?<!\}){{startOfIdentifier}}(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?=\s*({{propertyName}}\s*(\??))\s*({{typeParameters}})?[\(])'
       beginCaptures:
         '1': { name: storage.modifier.ts } # captures keyword (override)
         '2': { name: storage.modifier.ts } # captures keyword (public or private or protected)
@@ -796,6 +833,45 @@ repository:
       end: (?=\}|;|,|$)|(?<=\})
       patterns:
       - include: '#method-declaration-name'
+      - include: '#function-body'
+    # compact identifier/constructor method immediately following a closing brace (plain captures avoid capture re-tokenization on minified classes)
+    - name: meta.method.declaration.ts
+      begin: '(?x)(?<=\})(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?(?:(constructor)|({{identifier}}))(?=\s*\??\s*({{typeParameters}})?[\(])'
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: storage.modifier.ts }
+        '3': { name: storage.modifier.ts }
+        '4': { name: storage.modifier.async.ts }
+        '5': { name: storage.type.property.ts }
+        '6': { name: keyword.generator.asterisk.ts }
+        '7': { name: storage.type.ts }
+        '8': { name: meta.definition.method.ts entity.name.function.ts }
+      end: (?=\}|;|,|$)|(?<=\})
+      patterns:
+      - name: keyword.operator.optional.ts
+        match: \?
+      - include: '#function-body'
+    # compact quoted/numeric/computed method immediately following a closing brace
+    - name: meta.method.declaration.ts
+      begin: '(?x)(?<=\})(?:\b(override)\s+)?(?:\b(public|private|protected)\s+)?(?:\b(abstract)\s+)?(?:\b(async)\s+)?(?:\b(get|set)\s+)?(?:(\*)\s*)?({{propertyName}})(?=\s*\??\s*({{typeParameters}})?[\(])'
+      beginCaptures:
+        '1': { name: storage.modifier.ts }
+        '2': { name: storage.modifier.ts }
+        '3': { name: storage.modifier.ts }
+        '4': { name: storage.modifier.async.ts }
+        '5': { name: storage.type.property.ts }
+        '6': { name: keyword.generator.asterisk.ts }
+        '7':
+          patterns:
+          - include: '#string'
+          - include: '#array-literal'
+          - include: '#numeric-literal'
+          - name: meta.definition.method.ts entity.name.function.ts
+            match: '{{identifier}}'
+      end: (?=\}|;|,|$)|(?<=\})
+      patterns:
+      - name: keyword.operator.optional.ts
+        match: \?
       - include: '#function-body'
 
   object-literal-method-declaration:
