@@ -3152,10 +3152,21 @@ repository:
       - include: '#jsdoctype'
       - name: entity.name.type.instance.jsdoc
         match: (?:[^@\s*/]|\*[^/])+
+    # Property names can contain punctuation, including a leading @.
+    - begin: ((@)prop(?:erty)?)\s+(?={)
+      beginCaptures:
+        '1': { name: storage.type.class.jsdoc }
+        '2': { name: punctuation.definition.block.tag.jsdoc }
+      end: (?=^|\s|\*/)
+      patterns:
+      - include: '#jsdoctype'
+      - include: '#jsdoc-optional-value'
+      - name: variable.other.jsdoc
+        match: (?:[^\s*]|\*(?!/))+
     # Tags followed by a type expression, then an identifier
     # -  @<tag> {type} identifier
     - begin: >-
-        ((@)(?:arg|argument|const|constant|member|namespace|param|prop|property|var))\s+(?={)
+        ((@)(?:arg|argument|const|constant|member|namespace|param|var))\s+(?={)
       beginCaptures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
@@ -3164,43 +3175,7 @@ repository:
       - include: '#jsdoctype'
       - name: variable.other.jsdoc
         match: ([A-Za-z_$][\w$.\[\]]*)
-      # Optional value
-      - name: variable.other.jsdoc
-        match: |-
-          (?x)
-          (\[)\s*
-          [\w$]+
-          (?:
-            (?:\[\])?                                        # Foo[ ].bar properties within an array
-            \.                                                # Foo.Bar namespaced parameter
-            [\w$]+
-          )*
-          (?:
-            \s*
-            (=)                                                # [foo=bar] Default parameter value
-            \s*
-            (
-              # The inner regexes are to stop the match early at */ and to not stop at escaped quotes
-              (?>
-                "(?:(?:\*(?!/))|(?:\\(?!"))|[^*\\])*?" |                      # [foo="bar"] Double-quoted
-                '(?:(?:\*(?!/))|(?:\\(?!'))|[^*\\])*?' |                      # [foo='bar'] Single-quoted
-                \[ (?:(?:\*(?!/))|[^*])*? \] |                                # [foo=[1,2]] Array literal
-                (?:(?:\*(?!/))|\s(?!\s*\])|\[.*?(?:\]|(?=\*/))|[^*\s\[\]])*   # Everything else
-              )*
-            )
-          )?
-          \s*(?:(\])((?:[^*\s]|\*[^\s/])+)?|(?=\*/))
-        captures:
-          '1': { name: punctuation.definition.optional-value.begin.bracket.square.jsdoc }
-          '2': { name: keyword.operator.assignment.jsdoc }
-          '3':
-            name: source.embedded.ts
-            # Commenting out the embedded pattern matching since sublime doesnt support this
-            # patterns:
-            #   - include: '#inline-tags'
-            #   - include: source.js
-          '4': { name: punctuation.definition.optional-value.end.bracket.square.jsdoc }
-          '5': { name: invalid.illegal.syntax.jsdoc }
+      - include: '#jsdoc-optional-value'
     # Tags followed by a type expression
     # -  @<tag> {type}
     - begin: |-
@@ -3289,6 +3264,44 @@ repository:
       captures:
         '1': { name: storage.type.class.jsdoc }
         '2': { name: punctuation.definition.block.tag.jsdoc }
+
+  jsdoc-optional-value:
+    name: variable.other.jsdoc
+    match: |-
+      (?x)
+      (\[)\s*
+      [\w$]+
+      (?:
+        (?:\[\])?                                        # Foo[ ].bar properties within an array
+        \.                                                # Foo.Bar namespaced parameter
+        [\w$]+
+      )*
+      (?:
+        \s*
+        (=)                                                # [foo=bar] Default parameter value
+        \s*
+        (
+          # The inner regexes are to stop the match early at */ and to not stop at escaped quotes
+          (?>
+            "(?:(?:\*(?!/))|(?:\\(?!"))|[^*\\])*?" |                      # [foo="bar"] Double-quoted
+            '(?:(?:\*(?!/))|(?:\\(?!'))|[^*\\])*?' |                      # [foo='bar'] Single-quoted
+            \[ (?:(?:\*(?!/))|[^*])*? \] |                                # [foo=[1,2]] Array literal
+            (?:(?:\*(?!/))|\s(?!\s*\])|\[.*?(?:\]|(?=\*/))|[^*\s\[\]])*   # Everything else
+          )*
+        )
+      )?
+      \s*(?:(\])((?:[^*\s]|\*[^\s/])+)?|(?=\*/))
+    captures:
+      '1': { name: punctuation.definition.optional-value.begin.bracket.square.jsdoc }
+      '2': { name: keyword.operator.assignment.jsdoc }
+      '3':
+        name: source.embedded.ts
+        # Commenting out the embedded pattern matching since sublime doesnt support this
+        # patterns:
+        #   - include: '#inline-tags'
+        #   - include: source.js
+      '4': { name: punctuation.definition.optional-value.end.bracket.square.jsdoc }
+      '5': { name: invalid.illegal.syntax.jsdoc }
 
   brackets:
   # Balanced brackets (square or curly)
