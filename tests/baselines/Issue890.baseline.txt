@@ -1,0 +1,266 @@
+original file
+-----------------------------------
+class C {
+    A() {
+        return foo(bar, <
+            a
+        >{ v: "a string" });
+    }
+
+    B() {
+        return 101;
+    }
+}
+
+const f = foo(bar, <
+    T
+>(x: T) => x);
+const g = foo(bar, <
+    T,
+>
+(x: T) => x);
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>class C {
+ ^^^^^
+ source.ts meta.class.ts storage.type.class.ts
+      ^
+      source.ts meta.class.ts
+       ^
+       source.ts meta.class.ts entity.name.type.class.ts
+        ^
+        source.ts meta.class.ts
+         ^
+         source.ts meta.class.ts punctuation.definition.block.ts
+>    A() {
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts
+     ^
+     source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+      ^
+      source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+       ^
+       source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+        ^
+        source.ts meta.class.ts meta.method.declaration.ts
+         ^
+         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>        return foo(bar, <
+ ^^^^^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+         ^^^^^^
+         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts
+               ^
+               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                ^^^
+                source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts
+                   ^
+                   source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts
+                    ^^^
+                    source.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts
+                       ^
+                       source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts
+                        ^
+                        source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+>            a
+ ^^^^^^^^^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.type.parameters.ts
+             ^
+             source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.type.parameters.ts entity.name.type.ts
+>        >{ v: "a string" });
+ ^^^^^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.type.parameters.ts
+         ^
+         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+          ^
+          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts punctuation.definition.block.ts
+           ^
+           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts
+            ^
+            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts
+             ^
+             source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts
+              ^
+              source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts
+               ^
+               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts string.quoted.double.ts punctuation.definition.string.begin.ts
+                ^^^^^^^^
+                source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts string.quoted.double.ts
+                        ^
+                        source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts string.quoted.double.ts punctuation.definition.string.end.ts
+                         ^
+                         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts meta.object.member.ts
+                          ^
+                          source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.objectliteral.ts punctuation.definition.block.ts
+                           ^
+                           source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts
+                            ^
+                            source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts
+>    }
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+     ^
+     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts meta.class.ts
+>    B() {
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts
+     ^
+     source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts
+      ^
+      source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts
+       ^
+       source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts
+        ^
+        source.ts meta.class.ts meta.method.declaration.ts
+         ^
+         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>        return 101;
+ ^^^^^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+         ^^^^^^
+         source.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts
+               ^
+               source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+                ^^^
+                source.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts
+                   ^
+                   source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts
+>    }
+ ^^^^
+ source.ts meta.class.ts meta.method.declaration.ts meta.block.ts
+     ^
+     source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts
+>}
+ ^
+ source.ts meta.class.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts
+>const f = foo(bar, <
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts
+           ^^^
+           source.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts
+              ^
+              source.ts meta.var.expr.ts meta.brace.round.ts
+               ^^^
+               source.ts meta.var.expr.ts variable.other.readwrite.ts
+                  ^
+                  source.ts meta.var.expr.ts punctuation.separator.comma.ts
+                   ^
+                   source.ts meta.var.expr.ts
+                    ^
+                    source.ts meta.var.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+>    T
+ ^^^^
+ source.ts meta.var.expr.ts meta.type.parameters.ts
+     ^
+     source.ts meta.var.expr.ts meta.type.parameters.ts entity.name.type.ts
+>>(x: T) => x);
+ ^
+ source.ts meta.var.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+  ^
+  source.ts meta.var.expr.ts meta.brace.round.ts
+   ^
+   source.ts meta.var.expr.ts variable.parameter.ts
+    ^
+    source.ts meta.var.expr.ts meta.type.annotation.ts keyword.operator.type.annotation.ts
+     ^
+     source.ts meta.var.expr.ts meta.type.annotation.ts
+      ^
+      source.ts meta.var.expr.ts meta.type.annotation.ts entity.name.type.ts
+       ^
+       source.ts meta.var.expr.ts meta.brace.round.ts
+        ^
+        source.ts meta.var.expr.ts
+         ^^
+         source.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts
+           ^
+           source.ts meta.var.expr.ts meta.arrow.ts
+            ^
+            source.ts meta.var.expr.ts variable.other.readwrite.ts
+             ^
+             source.ts meta.var.expr.ts meta.brace.round.ts
+              ^
+              source.ts punctuation.terminator.statement.ts
+>const g = foo(bar, <
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+        ^
+        source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+         ^
+         source.ts meta.var.expr.ts keyword.operator.assignment.ts
+          ^
+          source.ts meta.var.expr.ts
+           ^^^
+           source.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts
+              ^
+              source.ts meta.var.expr.ts meta.brace.round.ts
+               ^^^
+               source.ts meta.var.expr.ts variable.other.readwrite.ts
+                  ^
+                  source.ts meta.var.expr.ts punctuation.separator.comma.ts
+                   ^
+                   source.ts meta.var.expr.ts
+                    ^
+                    source.ts meta.var.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+>    T,
+ ^^^^
+ source.ts meta.var.expr.ts meta.type.parameters.ts
+     ^
+     source.ts meta.var.expr.ts meta.type.parameters.ts entity.name.type.ts
+      ^
+      source.ts meta.var.expr.ts meta.type.parameters.ts punctuation.separator.comma.ts
+>>
+ ^
+ source.ts meta.var.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+>(x: T) => x);
+ ^
+ source.ts meta.var.expr.ts meta.brace.round.ts
+  ^
+  source.ts meta.var.expr.ts variable.parameter.ts
+   ^
+   source.ts meta.var.expr.ts meta.type.annotation.ts keyword.operator.type.annotation.ts
+    ^
+    source.ts meta.var.expr.ts meta.type.annotation.ts
+     ^
+     source.ts meta.var.expr.ts meta.type.annotation.ts entity.name.type.ts
+      ^
+      source.ts meta.var.expr.ts meta.brace.round.ts
+       ^
+       source.ts meta.var.expr.ts
+        ^^
+        source.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts
+          ^
+          source.ts meta.var.expr.ts meta.arrow.ts
+           ^
+           source.ts meta.var.expr.ts variable.other.readwrite.ts
+            ^
+            source.ts meta.var.expr.ts meta.brace.round.ts
+             ^
+             source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
