@@ -1621,7 +1621,8 @@ repository:
     - begin: '{{lookBehindOfPossiblyMultilineArrow}}\s*(async)?(?=\s*{{possiblyMultilineArrowExpressionBeforeEndOfLine}}\s*$)'
       beginCaptures:
         '1': { name: storage.modifier.async.ts }
-      end: (?<=\))
+      # Type parameters not followed by a parameter list were a type assertion, e.g. `<\n T\n>value`
+      end: (?<=\))|(?<=[^=]>)(?=\s*[^\s(])
       patterns:
       - include: '#paren-expression-possibly-arrow-with-typeparameters'
     - include: '#possibly-arrow-return-type'
