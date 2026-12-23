@@ -1,0 +1,280 @@
+original file
+-----------------------------------
+let m = new Map<number, number>;
+const single = new Box<string>;
+const nested = new Map<string, Map<number, string>>;
+const qualified = new ns.Box<string>;
+const regular = new Map<number, number>();
+const compare = new Map < x > y;
+const arr = [new Map<number, string>, new Box<string>];
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>let m = new Map<number, number>;
+ ^^^
+ source.ts meta.var.expr.ts storage.type.ts
+    ^
+    source.ts meta.var.expr.ts
+     ^
+     source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts
+      ^
+      source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+       ^
+       source.ts meta.var.expr.ts keyword.operator.assignment.ts
+        ^
+        source.ts meta.var.expr.ts
+         ^^^
+         source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+            ^
+            source.ts meta.var.expr.ts new.expr.ts
+             ^^^
+             source.ts meta.var.expr.ts new.expr.ts support.class.builtin.ts
+                ^
+                source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                 ^^^^^^
+                 source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                       ^
+                       source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.separator.comma.ts
+                        ^
+                        source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts
+                         ^^^^^^
+                         source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                               ^
+                               source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                ^
+                                source.ts punctuation.terminator.statement.ts
+>const single = new Box<string>;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+             ^
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+              ^
+              source.ts meta.var.expr.ts keyword.operator.assignment.ts
+               ^
+               source.ts meta.var.expr.ts
+                ^^^
+                source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+                   ^
+                   source.ts meta.var.expr.ts new.expr.ts
+                    ^^^
+                    source.ts meta.var.expr.ts new.expr.ts variable.other.readwrite.ts
+                       ^
+                       source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                        ^^^^^^
+                        source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                              ^
+                              source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                               ^
+                               source.ts punctuation.terminator.statement.ts
+>const nested = new Map<string, Map<number, string>>;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+             ^
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+              ^
+              source.ts meta.var.expr.ts keyword.operator.assignment.ts
+               ^
+               source.ts meta.var.expr.ts
+                ^^^
+                source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+                   ^
+                   source.ts meta.var.expr.ts new.expr.ts
+                    ^^^
+                    source.ts meta.var.expr.ts new.expr.ts support.class.builtin.ts
+                       ^
+                       source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                        ^^^^^^
+                        source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                              ^
+                              source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.separator.comma.ts
+                               ^
+                               source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts
+                                ^^^
+                                source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts entity.name.type.ts
+                                   ^
+                                   source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                                    ^^^^^^
+                                    source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts support.type.primitive.ts
+                                          ^
+                                          source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts punctuation.separator.comma.ts
+                                           ^
+                                           source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts
+                                            ^^^^^^
+                                            source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts support.type.primitive.ts
+                                                  ^
+                                                  source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                                   ^
+                                                   source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                                    ^
+                                                    source.ts punctuation.terminator.statement.ts
+>const qualified = new ns.Box<string>;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                ^
+                source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                 ^
+                 source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                  ^
+                  source.ts meta.var.expr.ts
+                   ^^^
+                   source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+                      ^
+                      source.ts meta.var.expr.ts new.expr.ts
+                       ^^
+                       source.ts meta.var.expr.ts new.expr.ts variable.other.object.ts
+                         ^
+                         source.ts meta.var.expr.ts new.expr.ts punctuation.accessor.ts
+                          ^^^
+                          source.ts meta.var.expr.ts new.expr.ts variable.other.property.ts
+                             ^
+                             source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                              ^^^^^^
+                              source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                                    ^
+                                    source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                     ^
+                                     source.ts punctuation.terminator.statement.ts
+>const regular = new Map<number, number>();
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+              ^
+              source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+               ^
+               source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                ^
+                source.ts meta.var.expr.ts
+                 ^^^
+                 source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+                    ^
+                    source.ts meta.var.expr.ts new.expr.ts
+                     ^^^
+                     source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts support.class.builtin.ts
+                        ^
+                        source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                         ^^^^^^
+                         source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                               ^
+                               source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.separator.comma.ts
+                                ^
+                                source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts
+                                 ^^^^^^
+                                 source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                                       ^
+                                       source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                        ^
+                                        source.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts
+                                         ^
+                                         source.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts
+                                          ^
+                                          source.ts punctuation.terminator.statement.ts
+>const compare = new Map < x > y;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+              ^
+              source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+               ^
+               source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                ^
+                source.ts meta.var.expr.ts
+                 ^^^
+                 source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts
+                    ^
+                    source.ts meta.var.expr.ts new.expr.ts
+                     ^^^
+                     source.ts meta.var.expr.ts new.expr.ts support.class.builtin.ts
+                        ^
+                        source.ts meta.var.expr.ts new.expr.ts
+                         ^
+                         source.ts meta.var.expr.ts new.expr.ts keyword.operator.relational.ts
+                          ^
+                          source.ts meta.var.expr.ts new.expr.ts
+                           ^
+                           source.ts meta.var.expr.ts new.expr.ts variable.other.readwrite.ts
+                            ^
+                            source.ts meta.var.expr.ts new.expr.ts
+                             ^
+                             source.ts meta.var.expr.ts keyword.operator.relational.ts
+                              ^
+                              source.ts meta.var.expr.ts
+                               ^
+                               source.ts meta.var.expr.ts variable.other.readwrite.ts
+                                ^
+                                source.ts punctuation.terminator.statement.ts
+>const arr = [new Map<number, string>, new Box<string>];
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+          ^
+          source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+           ^
+           source.ts meta.var.expr.ts keyword.operator.assignment.ts
+            ^
+            source.ts meta.var.expr.ts meta.array.literal.ts
+             ^
+             source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+              ^^^
+              source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts keyword.operator.new.ts
+                 ^
+                 source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts
+                  ^^^
+                  source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts support.class.builtin.ts
+                     ^
+                     source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                      ^^^^^^
+                      source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                            ^
+                            source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts punctuation.separator.comma.ts
+                             ^
+                             source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts
+                              ^^^^^^
+                              source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                                    ^
+                                    source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                     ^
+                                     source.ts meta.var.expr.ts meta.array.literal.ts punctuation.separator.comma.ts
+                                      ^
+                                      source.ts meta.var.expr.ts meta.array.literal.ts
+                                       ^^^
+                                       source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts keyword.operator.new.ts
+                                          ^
+                                          source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts
+                                           ^^^
+                                           source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts variable.other.readwrite.ts
+                                              ^
+                                              source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                                               ^^^^^^
+                                               source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                                                     ^
+                                                     source.ts meta.var.expr.ts meta.array.literal.ts new.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                                      ^
+                                                      source.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts
+                                                       ^
+                                                       source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts

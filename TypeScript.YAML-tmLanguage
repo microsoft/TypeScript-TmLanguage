@@ -1598,6 +1598,15 @@ repository:
       '1': { name: keyword.operator.new.ts }
     end: (?<=\))|(?={{lookAheadEndOfType}}|({{startOfIdentifier}}new{{endOfIdentifier}})|({{startOfIdentifier}}function((\s+{{identifier}})|(\s*[\(]))))
     patterns:
+    # The constructor's argument list may be omitted. Require a delimiter so
+    # that relational operators in expressions such as `new Foo < x > y` stay operators.
+    - begin: (?=(?:{{functionCallNamedTarget}})\s*{{typeArguments}}\s*(?:[;),}\]]|//|$))
+      end: (?<=\>)
+      patterns:
+      - include: '#type-arguments'
+      - include: '#support-objects'
+      - include: '#identifiers'
+      - include: '#punctuation-accessor'
     - include: '#expression'
 
   instanceof-expr:
