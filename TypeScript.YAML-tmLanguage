@@ -2459,7 +2459,7 @@ repository:
     - begin: '{{startOfIdentifier}}(extends)\s+'
       beginCaptures:
         '1': { name: storage.modifier.ts }
-      end: (?<=:)
+      end: (?<=:)|(?<!=)(?=>)
       patterns:
       - begin: \?
         beginCaptures:
