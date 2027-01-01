@@ -15,6 +15,18 @@ const x = <a extends b>
 ( args:a ):a => {
   return args;
 }
+
+const echo = <T extends number>(a
+) => {
+  return a;
+};
+
+const nested = <T extends Array<string>>(a
+) => {
+  return a;
+};
+
+const condCast = <T extends number ? string : boolean>(a);
 -----------------------------------
 
 Grammar: TypeScript.tmLanguage
@@ -230,3 +242,185 @@ Grammar: TypeScript.tmLanguage
 >}
  ^
  source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts
+>
+ ^
+ source.ts
+>const echo = <T extends number>(a
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+           ^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+            ^
+            source.ts meta.var.expr.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.var.expr.ts cast.expr.ts
+              ^
+              source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+               ^
+               source.ts meta.var.expr.ts cast.expr.ts entity.name.type.ts
+                ^
+                source.ts meta.var.expr.ts cast.expr.ts
+                 ^^^^^^^
+                 source.ts meta.var.expr.ts cast.expr.ts storage.modifier.ts
+                        ^
+                        source.ts meta.var.expr.ts cast.expr.ts
+                         ^^^^^^
+                         source.ts meta.var.expr.ts cast.expr.ts support.type.primitive.ts
+                               ^
+                               source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                                ^
+                                source.ts meta.var.expr.ts meta.brace.round.ts
+                                 ^
+                                 source.ts meta.var.expr.ts variable.other.readwrite.ts
+>) => {
+ ^
+ source.ts meta.var.expr.ts meta.brace.round.ts
+  ^
+  source.ts meta.var.expr.ts
+   ^^
+   source.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts
+     ^
+     source.ts meta.var.expr.ts meta.arrow.ts
+      ^
+      source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts
+>  return a;
+ ^^
+ source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts
+   ^^^^^^
+   source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts keyword.control.flow.ts
+         ^
+         source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts
+          ^
+          source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts
+           ^
+           source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts
+>};
+ ^
+ source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts
+  ^
+  source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
+>const nested = <T extends Array<string>>(a
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+             ^
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+              ^
+              source.ts meta.var.expr.ts keyword.operator.assignment.ts
+               ^
+               source.ts meta.var.expr.ts cast.expr.ts
+                ^
+                source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                 ^
+                 source.ts meta.var.expr.ts cast.expr.ts entity.name.type.ts
+                  ^
+                  source.ts meta.var.expr.ts cast.expr.ts
+                   ^^^^^^^
+                   source.ts meta.var.expr.ts cast.expr.ts storage.modifier.ts
+                          ^
+                          source.ts meta.var.expr.ts cast.expr.ts
+                           ^^^^^
+                           source.ts meta.var.expr.ts cast.expr.ts entity.name.type.ts
+                                ^
+                                source.ts meta.var.expr.ts cast.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts
+                                 ^^^^^^
+                                 source.ts meta.var.expr.ts cast.expr.ts meta.type.parameters.ts support.type.primitive.ts
+                                       ^
+                                       source.ts meta.var.expr.ts cast.expr.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts
+                                        ^
+                                        source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                                         ^
+                                         source.ts meta.var.expr.ts meta.brace.round.ts
+                                          ^
+                                          source.ts meta.var.expr.ts variable.other.readwrite.ts
+>) => {
+ ^
+ source.ts meta.var.expr.ts meta.brace.round.ts
+  ^
+  source.ts meta.var.expr.ts
+   ^^
+   source.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts
+     ^
+     source.ts meta.var.expr.ts meta.arrow.ts
+      ^
+      source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts
+>  return a;
+ ^^
+ source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts
+   ^^^^^^
+   source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts keyword.control.flow.ts
+         ^
+         source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts
+          ^
+          source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts
+           ^
+           source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts
+>};
+ ^
+ source.ts meta.var.expr.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts
+  ^
+  source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
+>const condCast = <T extends number ? string : boolean>(a);
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+               ^
+               source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                ^
+                source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                 ^
+                 source.ts meta.var.expr.ts cast.expr.ts
+                  ^
+                  source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                   ^
+                   source.ts meta.var.expr.ts cast.expr.ts entity.name.type.ts
+                    ^
+                    source.ts meta.var.expr.ts cast.expr.ts
+                     ^^^^^^^
+                     source.ts meta.var.expr.ts cast.expr.ts storage.modifier.ts
+                            ^
+                            source.ts meta.var.expr.ts cast.expr.ts
+                             ^^^^^^
+                             source.ts meta.var.expr.ts cast.expr.ts support.type.primitive.ts
+                                   ^
+                                   source.ts meta.var.expr.ts cast.expr.ts
+                                    ^
+                                    source.ts meta.var.expr.ts cast.expr.ts keyword.operator.ternary.ts
+                                     ^
+                                     source.ts meta.var.expr.ts cast.expr.ts
+                                      ^^^^^^
+                                      source.ts meta.var.expr.ts cast.expr.ts support.type.primitive.ts
+                                            ^
+                                            source.ts meta.var.expr.ts cast.expr.ts
+                                             ^
+                                             source.ts meta.var.expr.ts cast.expr.ts keyword.operator.ternary.ts
+                                              ^
+                                              source.ts meta.var.expr.ts cast.expr.ts
+                                               ^^^^^^^
+                                               source.ts meta.var.expr.ts cast.expr.ts support.type.primitive.ts
+                                                      ^
+                                                      source.ts meta.var.expr.ts cast.expr.ts meta.brace.angle.ts
+                                                       ^
+                                                       source.ts meta.var.expr.ts meta.brace.round.ts
+                                                        ^
+                                                        source.ts meta.var.expr.ts variable.other.readwrite.ts
+                                                         ^
+                                                         source.ts meta.var.expr.ts meta.brace.round.ts
+                                                          ^
+                                                          source.ts punctuation.terminator.statement.ts
