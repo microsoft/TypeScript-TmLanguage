@@ -20,7 +20,7 @@ const grammarPaths = {
 };
 
 const wasmBin = fs.readFileSync(path.join(__dirname, '../node_modules/vscode-oniguruma/release/onig.wasm')).buffer;
-const vscodeOnigurumaLib: Promise<vt.IOnigLib> = oniguruma.loadWASM(wasmBin).then(() => {
+export const vscodeOnigurumaLib: Promise<vt.IOnigLib> = oniguruma.loadWASM(wasmBin).then(() => {
     return {
         createOnigScanner(patterns) { return new oniguruma.OnigScanner(patterns); },
         createOnigString(s) { return new oniguruma.OnigString(s); }
