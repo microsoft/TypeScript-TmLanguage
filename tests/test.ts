@@ -2,6 +2,7 @@ import fs = require('fs');
 import path = require('path');
 import assert = require('assert');
 import { describe, it, before, after } from 'node:test';
+import { parseRawGrammar } from 'vscode-textmate';
 import build = require('./build');
 
 const generatedFolder = path.join(__dirname, 'generated');
@@ -20,6 +21,27 @@ function ensureCleanGeneratedFolder() {
 
 // Ensure generated folder
 ensureCleanGeneratedFolder();
+
+// The declaration start requires a binding on the same line, so the scope
+// baselines alone cannot exercise the end rule immediately after the keyword.
+it('keeps the end of a using keyword distinct from the end of a property name', async () => {
+    const onig = await build.vscodeOnigurumaLib;
+    for (const file of ['TypeScript.tmLanguage', 'TypeScriptReact.tmLanguage']) {
+        const grammar = parseRawGrammar(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), file);
+        const declaration = grammar.repository['var-expr'].patterns?.find(rule => rule.begin?.includes('using'));
+        assert.ok(declaration?.end, file);
+        const scanner = onig.createOnigScanner([declaration.end]);
+        try {
+            const atEnd = (line: string) => scanner.findNextMatchSync(line, line.length, 0);
+            for (const line of ['using', 'await using', 'await\tusing']) {
+                assert.strictEqual(atEnd(line), null, line);
+            }
+            assert.ok(atEnd('obj.using'));
+        } finally {
+            scanner.dispose?.();
+        }
+    }
+});
 
 // Generate the new baselines
 for (const fileName of fs.readdirSync(casesFolder)) {

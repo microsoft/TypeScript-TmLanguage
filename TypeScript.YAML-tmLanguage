@@ -52,7 +52,6 @@ variables:
   lookBehindConst: '^const|{{nonPropertyLookBehind}}const'
   lookBehindLet: '^let|{{nonPropertyLookBehind}}let'
   lookBehindUsing: '^using|{{nonPropertyLookBehind}}using'
-  lookBehindAwaitUsing: '^await\s+using|{{nonPropertyLookBehind}}await\s+using'
   lookBehindVar: '^var|{{nonPropertyLookBehind}}var'
   lookBehindIn: '^in|{{nonPropertyLookBehind}}in'
   lookBehindOf: '^of|{{nonPropertyLookBehind}}of'
@@ -334,7 +333,7 @@ repository:
         '1': { name: keyword.control.export.ts }
         '2': { name: storage.modifier.ts }
         '3': { name: storage.type.ts }
-      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindUsing}}|{{lookBehindAwaitUsing}})(?=\s*$)))
+      end: (?!{{usingExprStart}})((?=;|}|({{startOfIdentifier}}(of|in)\s+)|{{endOfStatement}})|((?<!{{lookBehindUsing}})(?=\s*$)))
       patterns:
       - begin: '{{usingExprStart}}\s*'
         beginCaptures:

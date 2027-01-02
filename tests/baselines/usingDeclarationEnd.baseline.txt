@@ -1,0 +1,110 @@
+original file
+-----------------------------------
+using file = open();
+const size = file.size;
+
+await using stream = connect();
+const data = await stream.read();
+
+-----------------------------------
+
+Grammar: TypeScript.tmLanguage
+-----------------------------------
+>using file = open();
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+           ^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+            ^
+            source.ts meta.var.expr.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.var.expr.ts
+              ^^^^
+              source.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts
+                  ^
+                  source.ts meta.var.expr.ts meta.brace.round.ts
+                   ^
+                   source.ts meta.var.expr.ts meta.brace.round.ts
+                    ^
+                    source.ts punctuation.terminator.statement.ts
+>const size = file.size;
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+           ^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+            ^
+            source.ts meta.var.expr.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.var.expr.ts
+              ^^^^
+              source.ts meta.var.expr.ts variable.other.object.ts
+                  ^
+                  source.ts meta.var.expr.ts punctuation.accessor.ts
+                   ^^^^
+                   source.ts meta.var.expr.ts support.variable.property.dom.ts
+                       ^
+                       source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
+>await using stream = connect();
+ ^^^^^^^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+            ^
+            source.ts meta.var.expr.ts
+             ^^^^^^
+             source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+                   ^
+                   source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+                    ^
+                    source.ts meta.var.expr.ts keyword.operator.assignment.ts
+                     ^
+                     source.ts meta.var.expr.ts
+                      ^^^^^^^
+                      source.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts
+                             ^
+                             source.ts meta.var.expr.ts meta.brace.round.ts
+                              ^
+                              source.ts meta.var.expr.ts meta.brace.round.ts
+                               ^
+                               source.ts punctuation.terminator.statement.ts
+>const data = await stream.read();
+ ^^^^^
+ source.ts meta.var.expr.ts storage.type.ts
+      ^
+      source.ts meta.var.expr.ts
+       ^^^^
+       source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts
+           ^
+           source.ts meta.var.expr.ts meta.var-single-variable.expr.ts
+            ^
+            source.ts meta.var.expr.ts keyword.operator.assignment.ts
+             ^
+             source.ts meta.var.expr.ts
+              ^^^^^
+              source.ts meta.var.expr.ts keyword.control.flow.ts
+                   ^
+                   source.ts meta.var.expr.ts
+                    ^^^^^^
+                    source.ts meta.var.expr.ts meta.function-call.ts variable.other.object.ts
+                          ^
+                          source.ts meta.var.expr.ts meta.function-call.ts punctuation.accessor.ts
+                           ^^^^
+                           source.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts
+                               ^
+                               source.ts meta.var.expr.ts meta.brace.round.ts
+                                ^
+                                source.ts meta.var.expr.ts meta.brace.round.ts
+                                 ^
+                                 source.ts punctuation.terminator.statement.ts
+>
+ ^
+ source.ts
